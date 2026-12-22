@@ -10419,6 +10419,7 @@ mod tests {
             Page::TopSongs,
             Page::Search,
             Page::LikedSongs,
+            Page::LocalFiles,
             Page::Albums,
             Page::Artists,
             Page::Podcasts,

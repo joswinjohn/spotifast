@@ -4357,3 +4357,23 @@ msgid ""
 msgstr ""
 "Varje tillägg är en mapp här inne. Ett tillägg kör sin upphovspersons kod, "
 "så slå bara på dem du litar på."
+
+#: src/ui/settings.rs:400
+msgid ""
+"Play the music files in a folder on this computer, and the local files your "
+"playlists list."
+msgstr ""
+"Spelar musikfilerna i en mapp på den här datorn och de lokala filerna i dina "
+"spellistor."
+
+#: src/ui/collection.rs:3705
+msgid "MP3, MP4, M4P and FLAC files with tags show up here."
+msgstr "MP3-, MP4-, M4P- och FLAC-filer med taggar visas här."
+
+#: src/app.rs:11416
+msgid "Local files only play on this computer, with the built-in player"
+msgstr "Lokala filer spelas bara på den här datorn, med den inbyggda spelaren"
+
+#: src/app.rs:13127
+msgid "Local files can't be added to playlists from Spotifast"
+msgstr "Lokala filer kan inte läggas till i spellistor från Spotifast"

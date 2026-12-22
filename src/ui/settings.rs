@@ -397,7 +397,7 @@ fn local_files_detail(app: &App) -> String {
     let Some(folder) = app.settings.local_files_folder() else {
         return gettext(
             locale,
-            "Play the local files your playlists list from a folder on this computer.",
+            "Play the music files in a folder on this computer, and the local files your playlists list.",
         )
         .into_owned();
     };

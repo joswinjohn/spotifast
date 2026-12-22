@@ -4413,3 +4413,25 @@ msgid ""
 msgstr ""
 "Каждый плагин — это папка внутри этой. Плагин выполняет код своего автора, "
 "поэтому включайте только те, которым доверяете."
+
+#: src/ui/settings.rs:400
+msgid ""
+"Play the music files in a folder on this computer, and the local files your "
+"playlists list."
+msgstr ""
+"Воспроизводит музыкальные файлы из папки на этом компьютере и локальные "
+"файлы из ваших плейлистов."
+
+#: src/ui/collection.rs:3705
+msgid "MP3, MP4, M4P and FLAC files with tags show up here."
+msgstr "Здесь появятся файлы MP3, MP4, M4P и FLAC с тегами."
+
+#: src/app.rs:11416
+msgid "Local files only play on this computer, with the built-in player"
+msgstr ""
+"Локальные файлы воспроизводятся только на этом компьютере, во встроенном "
+"плеере"
+
+#: src/app.rs:13127
+msgid "Local files can't be added to playlists from Spotifast"
+msgstr "Локальные файлы нельзя добавить в плейлисты из Spotifast"

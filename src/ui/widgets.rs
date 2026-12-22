@@ -1156,20 +1156,24 @@ fn item_menu_at(
             rows: vec![(index, uri.clone())],
         });
     }
+    // Spotify neither saves nor links to a song only this computer has.
+    let local = crate::local_files::is_local(&uri);
     if item.is_track() {
-        let saved = app.is_saved(&uri).unwrap_or(false);
-        let (icon, text) = if saved {
-            (
-                Icon::HeartFilled,
-                gettext(locale, "Remove from Liked Songs"),
-            )
-        } else {
-            (Icon::Heart, gettext(locale, "Save to Liked Songs"))
-        };
-        if menu_item(ui, &palette, Some(icon), &text) {
-            app.actions.push(Action::ToggleSaved(uri.clone()));
+        if !local {
+            let saved = app.is_saved(&uri).unwrap_or(false);
+            let (icon, text) = if saved {
+                (
+                    Icon::HeartFilled,
+                    gettext(locale, "Remove from Liked Songs"),
+                )
+            } else {
+                (Icon::Heart, gettext(locale, "Save to Liked Songs"))
+            };
+            if menu_item(ui, &palette, Some(icon), &text) {
+                app.actions.push(Action::ToggleSaved(uri.clone()));
+            }
+            add_to_playlist_menu(ui, app, std::slice::from_ref(item));
         }
-        add_to_playlist_menu(ui, app, std::slice::from_ref(item));
     } else if menu_item(
         ui,
         &palette,
@@ -1261,12 +1265,14 @@ fn item_menu_at(
     menu_separator(ui, &palette);
     match item {
         PlayableItem::Track(track) => {
-            if menu_item(
-                ui,
-                &palette,
-                Some(Icon::Radio),
-                &gettext(locale, "Go to song radio"),
-            ) {
+            if !local
+                && menu_item(
+                    ui,
+                    &palette,
+                    Some(Icon::Radio),
+                    &gettext(locale, "Go to song radio"),
+                )
+            {
                 app.actions.push(Action::OpenSongRadio {
                     uri: uri.clone(),
                     track: Box::new(track.clone()),
@@ -1327,13 +1333,17 @@ fn item_menu_at(
             }
         }
     }
-    menu_separator(ui, &palette);
-    if menu_item(
-        ui,
-        &palette,
-        Some(Icon::Copy),
-        &gettext(locale, "Copy link"),
-    ) {
+    if !local {
+        menu_separator(ui, &palette);
+    }
+    if !local
+        && menu_item(
+            ui,
+            &palette,
+            Some(Icon::Copy),
+            &gettext(locale, "Copy link"),
+        )
+    {
         app.actions.push(Action::CopyLink(uri.clone()));
     }
     if let PlayableItem::Track(track) = item {
@@ -1371,12 +1381,14 @@ fn item_menu_at(
             );
         }
     }
-    if menu_item(
-        ui,
-        &palette,
-        Some(Icon::ExternalLink),
-        &gettext(locale, "Open in Spotify"),
-    ) {
+    if !local
+        && menu_item(
+            ui,
+            &palette,
+            Some(Icon::ExternalLink),
+            &gettext(locale, "Open in Spotify"),
+        )
+    {
         app.actions.push(Action::OpenInSpotify(uri));
     }
 }
@@ -1410,6 +1422,9 @@ pub fn context_menu_items(
         )
     {
         app.actions.push(Action::ShufflePlay(uri.to_string()));
+    }
+    if uri == crate::local_files::CONTEXT_URI {
+        return;
     }
     if kind == "album"
         && menu_item(
@@ -2387,7 +2402,7 @@ pub(crate) fn heart_cell(
     heart_rect: Rect,
     id: egui::Id,
 ) {
-    if !row.item.is_track() {
+    if !row.item.is_track() || crate::local_files::is_local(row.item.uri()) {
         return;
     }
     let saved = app.is_saved(row.item.uri());
@@ -2414,7 +2429,7 @@ pub(crate) fn heart_button_at(
     row: &TrackRow<'_>,
     look: &RowLook,
 ) {
-    if !row.item.is_track() {
+    if !row.item.is_track() || crate::local_files::is_local(row.item.uri()) {
         return;
     }
     let saved = app.is_saved(row.item.uri());

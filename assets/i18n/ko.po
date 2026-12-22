@@ -4314,3 +4314,22 @@ msgid ""
 msgstr ""
 "각 플러그인은 이 안에 있는 폴더입니다. 플러그인은 만든 사람의 코드를 "
 "실행하므로 신뢰하는 것만 켜세요."
+
+#: src/ui/settings.rs:400
+msgid ""
+"Play the music files in a folder on this computer, and the local files your "
+"playlists list."
+msgstr ""
+"이 컴퓨터의 폴더에 있는 음악 파일과 플레이리스트의 로컬 파일을 재생합니다."
+
+#: src/ui/collection.rs:3705
+msgid "MP3, MP4, M4P and FLAC files with tags show up here."
+msgstr "태그가 있는 MP3, MP4, M4P, FLAC 파일이 여기에 표시됩니다."
+
+#: src/app.rs:11416
+msgid "Local files only play on this computer, with the built-in player"
+msgstr "로컬 파일은 이 컴퓨터의 내장 플레이어로만 재생됩니다"
+
+#: src/app.rs:13127
+msgid "Local files can't be added to playlists from Spotifast"
+msgstr "Spotifast에서는 로컬 파일을 플레이리스트에 추가할 수 없습니다"

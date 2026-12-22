@@ -3600,6 +3600,140 @@ pub fn liked(app: &mut App, ui: &mut egui::Ui) {
     );
 }
 
+/// Every song in the local files folder, as Spotify's Local Files shows.
+pub fn local_files(app: &mut App, ui: &mut egui::Ui) {
+    let palette = app.palette;
+    let locale = app.locale;
+    let title = gettext(locale, "Local files");
+    let Some(folder) = app.settings.local_files_folder() else {
+        widgets::empty_state(
+            ui,
+            &palette,
+            Icon::Music,
+            &title,
+            &gettext(
+                locale,
+                "Play the music files in a folder on this computer, and the local files your playlists list.",
+            ),
+        );
+        ui.add_space(16.0);
+        ui.vertical_centered(|ui| {
+            let choose = gettext(locale, "Choose folder");
+            if theme::pill_button(ui, &palette, &choose, true).clicked() {
+                app.actions.push(Action::ChooseLocalFilesFolder);
+            }
+        });
+        return;
+    };
+    let revision = app.local_files_revision;
+    let names = app.user_names_revision;
+    let items = match table_items_hit(app, &Page::LocalFiles, revision, revision, names) {
+        Some(items) => items,
+        None => {
+            let rows = app.local_songs().into_iter();
+            let rows = rows.map(|item| (item, None, None)).collect();
+            remember_table_items(app, Page::LocalFiles, revision, revision, names, rows)
+        }
+    };
+    let read = app.local_files.is_some();
+    let mut byline = vec![(folder.display().to_string(), None)];
+    if read {
+        let count = songs_and_duration(locale, items.len() as u32, total_duration(&items));
+        byline.push((count, None));
+    }
+    hero(
+        app,
+        ui,
+        Hero {
+            images: HeroImages::default(),
+            liked: false,
+            kind: gettext(locale, "Playlist"),
+            title: &title,
+            description: None,
+            byline,
+            byline_tooltip: None,
+            avatar: None,
+            round: false,
+        },
+    );
+    if !read {
+        widgets::skeleton_rows(ui, &palette, locale, 10);
+        return;
+    }
+    let filter_id = egui::Id::unique("local-files-filter");
+    let mut filter = ui
+        .data(|data| data.get_temp::<String>(filter_id))
+        .unwrap_or_default();
+    let needle = filter.trim().to_lowercase();
+    let sort = app.table_sorts.get(&Page::LocalFiles).copied();
+    // Only the songs themselves can be played, not the list by its URI.
+    let view = prepare_table_view(
+        ui,
+        app,
+        &Page::LocalFiles,
+        &items,
+        ViewOptions {
+            needle: &needle,
+            sort,
+            plays_shown_rows: true,
+        },
+        revision,
+    );
+    let loading = app.local_files_loading;
+    let actions = Actions {
+        play_uri: Some(crate::local_files::CONTEXT_URI.to_owned()),
+        view: view.view_uris.clone(),
+        saved: None,
+        saved_icons: (Icon::Heart, Icon::HeartFilled),
+        saved_tooltips: Default::default(),
+        owned_playlist: None,
+        reload: Some((Page::LocalFiles, loading)),
+        name: &title,
+        save_radio: None,
+        plays_shown_rows: true,
+    };
+    actions_row(app, ui, actions, Some(&mut filter));
+    ui.data_mut(|data| data.insert_temp(filter_id, filter.clone()));
+    if items.is_empty() {
+        widgets::empty_state(
+            ui,
+            &palette,
+            Icon::Music,
+            &gettext(locale, "Nothing here yet"),
+            &gettext(
+                locale,
+                "MP3, MP4, M4P and FLAC files with tags show up here.",
+            ),
+        );
+        return;
+    }
+    table(
+        app,
+        ui,
+        Table {
+            items: &items,
+            row_offset: 0,
+            pagination: None,
+            context: RowContext::Context {
+                uri: crate::local_files::CONTEXT_URI.to_owned(),
+                editable_playlist: None,
+            },
+            show_album: true,
+            show_cover: true,
+            show_added: false,
+            show_added_by: false,
+            show_plays: false,
+            page: Page::LocalFiles,
+            loading: false,
+            error: None,
+            can_load_more: false,
+            filter: &filter,
+            items_revision: revision,
+            plays_shown_rows: true,
+        },
+    );
+}
+
 /// `1,234 songs` in a playlist, album or Liked Songs byline.
 fn song_count(locale: Locale, count: u32) -> String {
     ngettext(

@@ -4174,3 +4174,21 @@ msgid ""
 "Each plugin is a folder in here. A plugin runs its author's code, so turn on "
 "only those you trust."
 msgstr ""
+
+#: src/ui/settings.rs:400
+msgid ""
+"Play the music files in a folder on this computer, and the local files your "
+"playlists list."
+msgstr ""
+
+#: src/ui/collection.rs:3705
+msgid "MP3, MP4, M4P and FLAC files with tags show up here."
+msgstr ""
+
+#: src/app.rs:11416
+msgid "Local files only play on this computer, with the built-in player"
+msgstr ""
+
+#: src/app.rs:13127
+msgid "Local files can't be added to playlists from Spotifast"
+msgstr ""

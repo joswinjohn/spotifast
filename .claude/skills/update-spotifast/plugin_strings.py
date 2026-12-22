@@ -1,7 +1,8 @@
-"""Adds the plugin system's strings to spotifast's catalogs. Run it from the
-spotifast folder once src/ui/plugins.rs is in place. Safe to run again: a
+"""Adds the strings of our own features, plugins and the local files page, to
+spotifast's catalogs. Run it from the
+spotifast folder once their code is in place. Safe to run again: a
 string a catalog already has is left alone. When the wording in the source
-changes, change S, NOTE and T here with it."""
+changes, change them here with it."""
 import glob, os, re, sys, textwrap
 S=["Plugins","Connects to {hosts}","Controls playback","Reads the lyrics of the playing song","Sees the sound being played","Its permissions changed. Turn it on again to allow them.","Stopped: {error}","Can't be used: {error}","Plugins folder","Each plugin is a folder in here. A plugin runs its author's code, so turn on only those you trust."]
 NOTE={1:"Translators: Keep {hosts} unchanged. It is a list of web addresses.",6:"Translators: Keep {error} unchanged. It is the original failure detail.",7:"Translators: Keep {error} unchanged. It is the original failure detail."}
@@ -23,6 +24,31 @@ T={
 "zh-Hans":["插件","连接到 {hosts}","控制播放","读取正在播放的歌曲的歌词","读取正在播放的声音","它的权限已更改。请重新开启以允许这些权限。","已停止：{error}","无法使用：{error}","插件文件夹","每个插件都是此处的一个文件夹。插件会运行其作者的代码，因此请只开启您信任的插件。"],
 "zh-Hant":["外掛程式","連線到 {hosts}","控制播放","讀取正在播放的歌曲的歌詞","讀取正在播放的聲音","它的權限已變更。請重新開啟以允許這些權限。","已停止：{error}","無法使用：{error}","外掛程式資料夾","每個外掛程式都是此處的一個資料夾。外掛程式會執行其作者的程式碼，因此請只開啟您信任的外掛程式。"],
 }
+# The local files page (src/local_files.rs): its strings, and where they are.
+LOCAL=["Play the music files in a folder on this computer, and the local files your playlists list.", "MP3, MP4, M4P and FLAC files with tags show up here.", "Local files only play on this computer, with the built-in player", "Local files can't be added to playlists from Spotifast"]
+LOCAL_T={
+"de-DE":["Spielt die Musikdateien in einem Ordner auf diesem Computer ab, und die lokalen Dateien in deinen Playlists.", "Hier erscheinen MP3-, MP4-, M4P- und FLAC-Dateien mit Tags.", "Lokale Dateien werden nur auf diesem Computer mit dem integrierten Player abgespielt", "Lokale Dateien können aus Spotifast nicht zu Playlists hinzugefügt werden"],
+"es":["Reproduce los archivos de música de una carpeta de este ordenador y los archivos locales de tus playlists.", "Aquí aparecen los archivos MP3, MP4, M4P y FLAC con etiquetas.", "Los archivos locales solo se reproducen en este ordenador, con el reproductor integrado", "No se pueden añadir archivos locales a playlists desde Spotifast"],
+"fr":["Lit les fichiers musicaux d’un dossier de cet ordinateur, et les fichiers locaux de vos playlists.", "Les fichiers MP3, MP4, M4P et FLAC avec des tags apparaissent ici.", "Les fichiers locaux ne se lisent que sur cet ordinateur, avec le lecteur intégré", "Impossible d’ajouter des fichiers locaux aux playlists depuis Spotifast"],
+"it":["Riproduce i file musicali di una cartella su questo computer e i file locali delle tue playlist.", "Qui compaiono i file MP3, MP4, M4P e FLAC con tag.", "I file locali si riproducono solo su questo computer, con il lettore integrato", "Non è possibile aggiungere file locali alle playlist da Spotifast"],
+"ja":["このコンピューターのフォルダーにある音楽ファイルと、プレイリスト内のローカルファイルを再生します。", "タグ付きの MP3、MP4、M4P、FLAC ファイルがここに表示されます。", "ローカルファイルは、このコンピューターの内蔵プレーヤーでのみ再生できます", "Spotifast からローカルファイルをプレイリストに追加することはできません"],
+"ko":["이 컴퓨터의 폴더에 있는 음악 파일과 플레이리스트의 로컬 파일을 재생합니다.", "태그가 있는 MP3, MP4, M4P, FLAC 파일이 여기에 표시됩니다.", "로컬 파일은 이 컴퓨터의 내장 플레이어로만 재생됩니다", "Spotifast에서는 로컬 파일을 플레이리스트에 추가할 수 없습니다"],
+"nl":["Speelt de muziekbestanden in een map op deze computer af, en de lokale bestanden in je playlists.", "MP3-, MP4-, M4P- en FLAC-bestanden met tags verschijnen hier.", "Lokale bestanden spelen alleen op deze computer, met de ingebouwde speler", "Lokale bestanden kunnen niet vanuit Spotifast aan playlists worden toegevoegd"],
+"pl":["Odtwarza pliki muzyczne z folderu na tym komputerze oraz pliki lokalne z Twoich playlist.", "Tutaj pojawiają się pliki MP3, MP4, M4P i FLAC z tagami.", "Pliki lokalne są odtwarzane tylko na tym komputerze, we wbudowanym odtwarzaczu", "Nie można dodawać plików lokalnych do playlist ze Spotifast"],
+"pt-BR":["Toca os arquivos de música de uma pasta neste computador e os arquivos locais das suas playlists.", "Arquivos MP3, MP4, M4P e FLAC com tags aparecem aqui.", "Arquivos locais só tocam neste computador, com o player integrado", "Não é possível adicionar arquivos locais a playlists pelo Spotifast"],
+"pt-PT":["Reproduz os ficheiros de música de uma pasta neste computador e os ficheiros locais das suas playlists.", "Os ficheiros MP3, MP4, M4P e FLAC com etiquetas aparecem aqui.", "Os ficheiros locais só são reproduzidos neste computador, com o leitor integrado", "Não é possível adicionar ficheiros locais a playlists a partir do Spotifast"],
+"ru":["Воспроизводит музыкальные файлы из папки на этом компьютере и локальные файлы из ваших плейлистов.", "Здесь появятся файлы MP3, MP4, M4P и FLAC с тегами.", "Локальные файлы воспроизводятся только на этом компьютере, во встроенном плеере", "Локальные файлы нельзя добавить в плейлисты из Spotifast"],
+"sv":["Spelar musikfilerna i en mapp på den här datorn och de lokala filerna i dina spellistor.", "MP3-, MP4-, M4P- och FLAC-filer med taggar visas här.", "Lokala filer spelas bara på den här datorn, med den inbyggda spelaren", "Lokala filer kan inte läggas till i spellistor från Spotifast"],
+"tr":["Bu bilgisayardaki bir klasörde bulunan müzik dosyalarını ve çalma listelerinizdeki yerel dosyaları çalar.", "Etiketli MP3, MP4, M4P ve FLAC dosyaları burada görünür.", "Yerel dosyalar yalnızca bu bilgisayarda, yerleşik oynatıcıyla çalınır", "Yerel dosyalar Spotifast'ten çalma listelerine eklenemez"],
+"uk":["Відтворює музичні файли з папки на цьому комп’ютері та локальні файли з ваших плейлистів.", "Тут з’являться файли MP3, MP4, M4P і FLAC з тегами.", "Локальні файли відтворюються лише на цьому комп’ютері, у вбудованому плеєрі", "Локальні файли не можна додати до плейлистів зі Spotifast"],
+"zh-Hans":["播放此电脑上某个文件夹中的音乐文件，以及歌单中的本地文件。", "带有标签的 MP3、MP4、M4P 和 FLAC 文件会显示在这里。", "本地文件只能在此电脑上使用内置播放器播放", "无法从 Spotifast 将本地文件添加到歌单"],
+"zh-Hant":["播放這部電腦上某個資料夾中的音樂檔案，以及播放清單中的本機檔案。", "帶有標籤的 MP3、MP4、M4P 和 FLAC 檔案會顯示在這裡。", "本機檔案只能在這部電腦上使用內建播放器播放", "無法從 Spotifast 將本機檔案加入播放清單"],
+}
+assert len(S) == 10 and all(len(t) == 10 for t in T.values()) and T.keys() == LOCAL_T.keys()
+S += LOCAL
+for k, v in LOCAL_T.items(): T[k] += v
+FILE = {0: "src/ui/settings.rs", 10: "src/ui/settings.rs", 11: "src/ui/collection.rs", 12: "src/app.rs", 13: "src/app.rs"}
+def where(i): return FILE.get(i, "src/ui/plugins.rs")
 def width(s): return sum(2 if ord(c)>0x2e80 else 1 for c in s)
 def field(k,v):
     q=v.replace('\\','\\\\').replace('"','\\"')
@@ -41,14 +67,14 @@ def line(s, f):
         if '"' + s + '"' in l: return i + 1
     return None
 def entry(i,tr):
-    f='src/ui/settings.rs' if i==0 else 'src/ui/plugins.rs'
+    f=where(i)
     e=''
     if i in NOTE: e+=''.join('#. '+x+'\n' for x in textwrap.wrap(NOTE[i],76))
     at=line(S[i],f)
     e+=f'#: {f}:{at}\n' if at else f'#: {f}\n'
     return e+field('msgid',S[i])+field('msgstr',tr)
 for i, s in enumerate(S):
-    f = 'src/ui/settings.rs' if i == 0 else 'src/ui/plugins.rs'
+    f = where(i)
     if line(s, f) is None and s not in re.sub(r'\\\n\s*', '', open(f, encoding='utf-8').read()):
         sys.exit(f'{f} no longer says {s!r}: update this script')
 missing = []

@@ -219,6 +219,23 @@ podcast again instead of reusing the episodes loaded earlier, so new
 episodes appear without restarting Spotifast. The episodes already shown
 stay until the new list arrives.
 
+## Playing your own files
+
+In **Settings > Playback > Local files**, choose the folder your music is in,
+such as the one Spotify's own app uses. **Local files** then appears in the
+library, with every song in the folder and its subfolders. Play, filter, sort,
+shuffle, pin and queue them like a playlist. Covers and lyrics come from the
+files.
+
+- MP3, MP4, M4P and FLAC files that have tags are listed. A file with no tags at
+  all is left out, and so are M4A, WAV and Ogg files.
+- After adding files, choose **Refresh** in the page's **…** menu. New songs
+  restart the player.
+- Local files play only on this computer, with the built-in player, and still
+  need Spotify Premium. [Soloist](/soloist/) and other devices cannot play them.
+- They cannot be added to playlists or Liked Songs from Spotifast. Local files a
+  playlist already lists play from the same folder.
+
 ## Playing from the sidebar
 
 Double-click a playlist, Liked Songs, album, artist, or podcast row in the

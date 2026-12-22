@@ -98,6 +98,14 @@ A merge without conflicts can still be wrong. Most likely to break:
 
 Read `AGENTS.md` and `CONTRIBUTING.md` again if they changed.
 
+The Local files page is a second change of ours. Its own code is
+`src/local_files.rs` and `local_files` in `src/ui/collection.rs`. Search for
+`local_files::`, `Page::LocalFiles` and `local_files_` to find where it is
+attached: `src/app.rs` (above all `start_play`, which turns the list's URI into
+its songs, and the `LocalFiles` event), `src/model.rs`, `src/session_reads.rs`
+(`local_song`), `src/ui/{mod,sidebar,widgets,settings}.rs`. If upstream adds such
+a page itself, prefer upstream's and drop ours.
+
 ## 4. Check
 
 Use the pinned toolchain: running `cargo` in this repository picks it. Run one

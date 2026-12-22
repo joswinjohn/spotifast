@@ -1628,6 +1628,11 @@ fn item(row: &SessionRow, playables: &HashMap<String, PlayableItem>) -> Playlist
     }
 }
 
+/// The local file at `uri` as a track.
+pub(crate) fn local_song(uri: &str) -> Option<PlayableItem> {
+    local_track(&SpotifyUri::from_uri(uri).ok()?, uri.to_owned())
+}
+
 /// A local file as a track, from the only description Spotify holds of
 /// it: the artist, album, title, and length written into its URI. Rows for
 /// local files must stay in the list, or every row after them moves.

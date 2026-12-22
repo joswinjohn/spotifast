@@ -195,15 +195,16 @@ librespot provides:
   playback session. Sonos receivers are discovered on the local network;
   the Web API alone cannot start or control them.
 - Songs and podcast episodes.
-- Local files that a playlist lists, played from the local files folder chosen
-  in Settings and its subfolders. Spotify keeps only a local file's artist,
+- Local files, played from the local files folder chosen in Settings and its
+  subfolders: every song in it from the **Local files** page, and those a
+  playlist lists. Spotify keeps only a local file's artist,
   album, title and length, so the player matches each `spotify:local:` entry
   to the MP3, MP4, M4P or FLAC file whose tags and length give the same.
   Files at any sample rate from 8 to 384 kHz play, mono and surround
   included: librespot resamples them to 44.1 kHz stereo
   ([librespot#1840](https://github.com/librespot-org/librespot/pull/1840)).
-  The player reads the folder when local playback starts, so songs added
-  later play after the next restart. See
+  The player reads the folder when local playback starts, so **Refresh** on
+  the **Local files** page restarts it when there are songs it has not seen. See
   [issue #3](https://github.com/crmne/spotifast/issues/3). Spotify's queue
   refuses a `spotify:local:` entry, so such a song is queued on this
   computer's own player, and only while it plays
@@ -250,9 +251,9 @@ The Web API and librespot do not provide these features:
   Its API does not report the delivered format or expose raw audio for
   Spotifast's equalizer and visualisers. The Linux integration uses a private
   PipeWire audio route instead. Spotifast does not bypass DRM.
-- **Local files from Spotify's Local Files playlist.** librespot cannot play
-  that playlist; add the songs to another playlist first. Local files on other
-  computers or phones are not shared either: Spotify keeps only their names.
+- **Local files on other computers or phones.** Spotify does not share them:
+  it keeps only their names. The Web API cannot add local files to a playlist
+  either.
 - **Audiobooks.** librespot does not play them. Spotify lists some
   audiobooks among saved shows; since 0.10.0, Spotifast asks the
   librespot session which ones and leaves them out of the Podcasts shelf.

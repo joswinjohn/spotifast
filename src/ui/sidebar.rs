@@ -300,6 +300,34 @@ fn finish_entry_interaction(
     crate::autoscroll::row(ui, response);
 }
 
+/// The songs in the local files folder, once one is chosen.
+fn local_files_entry(app: &App) -> Option<Entry> {
+    app.settings.local_files_folder()?;
+    let subtitle = app
+        .local_files
+        .as_ref()
+        .map_or_else(String::new, |(_, files)| {
+            app.locale.song_count(files.len() as u32)
+        });
+    Some(Entry {
+        image: None,
+        grid_image: None,
+        name: gettext(app.locale, "Local files").into_owned(),
+        grid_subtitle: subtitle.clone(),
+        subtitle,
+        page: Page::LocalFiles,
+        uri: crate::local_files::CONTEXT_URI.to_owned(),
+        round: false,
+        liked: false,
+        owned: false,
+        editable: false,
+        playlist_index: None,
+        folder: None,
+        depth: 0,
+        added_at: None,
+    })
+}
+
 fn liked_entry(app: &App) -> Entry {
     let subtitle = match app.library.liked.total {
         Some(total) => app.locale.liked_song_count(total),
@@ -709,6 +737,10 @@ fn playlist_rows(app: &App, sort: LibrarySort, needle: &str, entries: &mut Vec<E
     if needle.is_empty() || liked.name.to_lowercase().contains(needle) {
         entries.push(liked);
     }
+    entries.extend(
+        local_files_entry(app)
+            .filter(|entry| needle.is_empty() || entry.name.to_lowercase().contains(needle)),
+    );
     let user_id = app.user_id().filter(|id| !id.is_empty());
     // Name keeps playlists inside their folders, as Spotify does, and sorts
     // each folder on its own (#651).
@@ -2126,7 +2158,8 @@ fn drop_playlist_row(app: &mut App, entries: &[Entry], pinned_rows: usize, slot:
                 })
             } else {
                 let held = entry.ordering_key();
-                (!held.is_empty() && held != key).then_some(held)
+                (!held.is_empty() && held != key && held != crate::local_files::CONTEXT_URI)
+                    .then_some(held)
             }
         })
         .map(str::to_string);

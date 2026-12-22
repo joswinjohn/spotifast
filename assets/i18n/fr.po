@@ -4432,3 +4432,26 @@ msgid ""
 msgstr ""
 "Chaque extension est un dossier placé ici. Une extension exécute le code de "
 "son auteur : n’activez que celles en qui vous avez confiance."
+
+#: src/ui/settings.rs:400
+msgid ""
+"Play the music files in a folder on this computer, and the local files your "
+"playlists list."
+msgstr ""
+"Lit les fichiers musicaux d’un dossier de cet ordinateur, et les fichiers "
+"locaux de vos playlists."
+
+#: src/ui/collection.rs:3705
+msgid "MP3, MP4, M4P and FLAC files with tags show up here."
+msgstr "Les fichiers MP3, MP4, M4P et FLAC avec des tags apparaissent ici."
+
+#: src/app.rs:11416
+msgid "Local files only play on this computer, with the built-in player"
+msgstr ""
+"Les fichiers locaux ne se lisent que sur cet ordinateur, avec le lecteur "
+"intégré"
+
+#: src/app.rs:13127
+msgid "Local files can't be added to playlists from Spotifast"
+msgstr ""
+"Impossible d’ajouter des fichiers locaux aux playlists depuis Spotifast"

@@ -48,13 +48,15 @@ const RADIO_TIMEOUT: Duration = Duration::from_secs(20);
 /// The songs in `folder` and its subfolders by the `spotify:local:` URIs
 /// they play for, found exactly as the player finds them, so the songs a
 /// playlist lists that will play are the ones shown as playable, and each
-/// one's file can be read for its cover and lyrics.
+/// one's file can be read for its cover and lyrics. The player divides by a
+/// file's length in whole seconds, so one shorter than a second is left out.
 fn local_file_uris(
     folder: &std::path::Path,
 ) -> std::collections::HashMap<String, std::path::PathBuf> {
     librespot_playback::local_file::create_local_file_lookup(&[folder.to_path_buf()])
         .iter()
         .map(|(uri, path)| (uri.to_uri(), path.to_path_buf()))
+        .filter(|(uri, _)| !uri.ends_with(":0"))
         .collect()
 }
 /// Newest episodes read from each saved podcast for Home's podcast shelf.

@@ -4223,3 +4223,21 @@ msgid ""
 msgstr ""
 "每个插件都是此处的一个文件夹。插件会运行其作者的代码，因此请只开启您信任的插"
 "件。"
+
+#: src/ui/settings.rs:400
+msgid ""
+"Play the music files in a folder on this computer, and the local files your "
+"playlists list."
+msgstr "播放此电脑上某个文件夹中的音乐文件，以及歌单中的本地文件。"
+
+#: src/ui/collection.rs:3705
+msgid "MP3, MP4, M4P and FLAC files with tags show up here."
+msgstr "带有标签的 MP3、MP4、M4P 和 FLAC 文件会显示在这里。"
+
+#: src/app.rs:11416
+msgid "Local files only play on this computer, with the built-in player"
+msgstr "本地文件只能在此电脑上使用内置播放器播放"
+
+#: src/app.rs:13127
+msgid "Local files can't be added to playlists from Spotifast"
+msgstr "无法从 Spotifast 将本地文件添加到歌单"

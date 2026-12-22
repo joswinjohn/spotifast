@@ -4400,3 +4400,25 @@ msgid ""
 msgstr ""
 "Ogni plugin è una cartella qui dentro. Un plugin esegue il codice del suo "
 "autore, quindi attiva solo quelli di cui ti fidi."
+
+#: src/ui/settings.rs:400
+msgid ""
+"Play the music files in a folder on this computer, and the local files your "
+"playlists list."
+msgstr ""
+"Riproduce i file musicali di una cartella su questo computer e i file locali "
+"delle tue playlist."
+
+#: src/ui/collection.rs:3705
+msgid "MP3, MP4, M4P and FLAC files with tags show up here."
+msgstr "Qui compaiono i file MP3, MP4, M4P e FLAC con tag."
+
+#: src/app.rs:11416
+msgid "Local files only play on this computer, with the built-in player"
+msgstr ""
+"I file locali si riproducono solo su questo computer, con il lettore "
+"integrato"
+
+#: src/app.rs:13127
+msgid "Local files can't be added to playlists from Spotifast"
+msgstr "Non è possibile aggiungere file locali alle playlist da Spotifast"

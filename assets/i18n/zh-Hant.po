@@ -4229,3 +4229,21 @@ msgid ""
 msgstr ""
 "每個外掛程式都是此處的一個資料夾。外掛程式會執行其作者的程式碼，因此請只開啟"
 "您信任的外掛程式。"
+
+#: src/ui/settings.rs:400
+msgid ""
+"Play the music files in a folder on this computer, and the local files your "
+"playlists list."
+msgstr "播放這部電腦上某個資料夾中的音樂檔案，以及播放清單中的本機檔案。"
+
+#: src/ui/collection.rs:3705
+msgid "MP3, MP4, M4P and FLAC files with tags show up here."
+msgstr "帶有標籤的 MP3、MP4、M4P 和 FLAC 檔案會顯示在這裡。"
+
+#: src/app.rs:11416
+msgid "Local files only play on this computer, with the built-in player"
+msgstr "本機檔案只能在這部電腦上使用內建播放器播放"
+
+#: src/app.rs:13127
+msgid "Local files can't be added to playlists from Spotifast"
+msgstr "無法從 Spotifast 將本機檔案加入播放清單"
