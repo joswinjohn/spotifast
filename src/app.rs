@@ -440,6 +440,7 @@ pub struct App {
     /// drafts until Apply (or Sign in), so unrelated downloads and engine
     /// restarts must not observe them early.
     applied_proxy: crate::settings::ProxyConfig,
+    pub plugins: crate::plugins::Plugins,
     applied_proxy_preferences: crate::settings::ProxyPreferences,
     pending_proxy_preferences: HashMap<u64, crate::settings::ProxyPreferences>,
     proxy_request: u64,
@@ -1657,6 +1658,7 @@ impl App {
             held_update: None,
             winamp: crate::winamp::WinampState::new(session.winamp_pos, tap, eq),
             player_bar_analyser: crate::vis::WideAnalyser::default(),
+            plugins: crate::plugins::Plugins::default(),
             pixels_per_point: 1.0,
         };
         app.local.volume = app.settings.volume;
@@ -4807,6 +4809,51 @@ impl App {
         }
     }
 
+    /// Tells plugins what is playing and does what they ask.
+    fn tick_plugins(&mut self, ctx: &egui::Context) {
+        use crate::plugins::worker::Request;
+        let now = self.now_playing();
+        let lyrics = match (&self.lyrics, self.lyrics_uri.as_deref()) {
+            (Loadable::Loaded(lyrics), Some(uri)) => Some((uri, lyrics.as_ref())),
+            (Loadable::Failed(_), Some(uri)) => Some((uri, None)),
+            _ => None,
+        };
+        let asked = self.plugins.tick(&crate::plugins::Surroundings {
+            ctx,
+            dirs: &self.dirs,
+            proxy: &self.applied_proxy,
+            tap: &self.winamp.tap,
+            runtime: self.backend.runtime(),
+            art: self.backend.art(),
+            locale: self.locale.tag(),
+            now: now.as_ref(),
+            lyrics,
+        });
+        if asked.wants_lyrics {
+            self.request_lyrics();
+        }
+        let playing = now.is_some_and(|now| now.playing);
+        for request in asked.requests {
+            match request {
+                Request::Seek(ms) => self.actions.push(Action::Seek(ms)),
+                Request::Play if !playing => self.actions.push(Action::TogglePlay),
+                Request::Pause if playing => self.actions.push(Action::TogglePlay),
+                Request::Play | Request::Pause => {}
+                Request::Next => self.actions.push(Action::Next),
+                Request::Previous => self.actions.push(Action::Previous),
+                Request::Toast(text) => self.toast(text),
+                Request::Fullscreen(on) => self.actions.push(Action::SetLyricsFullscreen(on)),
+                Request::OpenSettings => {
+                    self.actions.push(Action::SetLyricsFullscreen(false));
+                    self.actions.push(Action::Open(Page::Settings));
+                }
+                Request::Copy(picture) => ctx.copy_image(picture),
+                // Drawn where the plugins are kept.
+                Request::Export { .. } => {}
+            }
+        }
+    }
+
     fn tick(&mut self, ctx: &egui::Context) {
         self.poll_custom_themes(ctx);
         self.retry_soloist_when_due(ctx);
@@ -5816,6 +5863,7 @@ impl App {
             Ok(restarted) => {
                 self.last_proxy_applied = request;
                 self.applied_proxy = config;
+                self.plugins.set_proxy(&self.applied_proxy);
                 self.applied_proxy_preferences = preferences;
                 self.save_settings();
                 if restarted && self.local_ready {
@@ -14836,6 +14884,21 @@ impl App {
                 }
             }
             Action::OpenSkinsFolder => self.open_folder(self.dirs.skins_dir()),
+            Action::OpenPluginsFolder => self.open_folder(self.dirs.plugins_dir()),
+            Action::ReloadPlugins => self.plugins.reload(ctx, &self.dirs),
+            Action::SetPlugin(id, on) => {
+                let manifest = self
+                    .plugins
+                    .found()
+                    .iter()
+                    .filter_map(|found| found.manifest.as_ref().ok())
+                    .find(|manifest| manifest.id == id)
+                    .cloned();
+                if let Some(manifest) = manifest {
+                    self.plugins.set_enabled(&manifest, on, &self.dirs);
+                    ctx.request_repaint();
+                }
+            }
             Action::ChooseLocalFilesFolder => self.backend.choose_local_files_folder(),
             Action::ForgetLocalFilesFolder => self.set_local_files_folder(None),
             Action::OpenLocalFilesFolder => {
@@ -15279,6 +15342,7 @@ impl App {
         #[cfg(target_os = "macos")]
         self.handle_notch_commands();
         self.tick(ctx);
+        self.tick_plugins(ctx);
         self.note_listening();
         // MilkDrop runs in a child process and can outlive the main window.
         // Poll it before applying actions because its keys produce actions.
@@ -15995,6 +16059,7 @@ impl App {
             self.settings_dirty = true;
         }
         self.save_state();
+        self.plugins.shutdown();
         self.flush_files();
         self.backend.shutdown();
     }

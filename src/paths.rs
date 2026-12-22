@@ -145,6 +145,22 @@ impl AppDirs {
         self.config.join("skins")
     }
 
+    /// Plugins the listener has added, one folder each.
+    pub fn plugins_dir(&self) -> PathBuf {
+        self.config.join("plugins")
+    }
+
+    /// Which plugins are on, and what each was allowed to do when it was
+    /// turned on.
+    pub fn plugins_file(&self) -> PathBuf {
+        self.config.join("plugins.json")
+    }
+
+    /// Each plugin's own settings and storage, by its id.
+    pub fn plugin_state_dir(&self) -> PathBuf {
+        self.state.join("plugins")
+    }
+
     /// MilkDrop presets, as `.milk` files, in folders or not, with any
     /// textures they use in a `textures` folder inside.
     pub fn milkdrop_dir(&self) -> PathBuf {

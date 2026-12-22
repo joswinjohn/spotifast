@@ -2153,6 +2153,10 @@ msgid "Pre"
 msgstr "Ön"
 
 #: src/ui/settings.rs:2359
+msgid "Plugins"
+msgstr "Eklentiler"
+
+#: src/ui/settings.rs:2359
 msgid "Storage"
 msgstr "Depolama"
 
@@ -4337,3 +4341,46 @@ msgstr ""
 "ihtiyaç duyar ve bu bilgisayar ya da sanal makine bunu sağlamıyor. Grafik "
 "sürücüsünü yükleyin veya sanal makine için GPU hızlandırmayı açın. Daha "
 "fazlasını okumak için {url} açılsın mı?"
+
+#. Translators: Keep {hosts} unchanged. It is a list of web addresses.
+#: src/ui/plugins.rs:146
+msgid "Connects to {hosts}"
+msgstr "{hosts} adreslerine bağlanır"
+
+#: src/ui/plugins.rs:151
+msgid "Controls playback"
+msgstr "Çalmayı denetler"
+
+#: src/ui/plugins.rs:154
+msgid "Reads the lyrics of the playing song"
+msgstr "Çalan şarkının sözlerini okur"
+
+#: src/ui/plugins.rs:157
+msgid "Sees the sound being played"
+msgstr "Çalınan sesi görür"
+
+#: src/ui/plugins.rs:188
+msgid "Its permissions changed. Turn it on again to allow them."
+msgstr "İzinleri değişti. İzin vermek için yeniden açın."
+
+#. Translators: Keep {error} unchanged. It is the original failure detail.
+#: src/ui/plugins.rs:196
+msgid "Stopped: {error}"
+msgstr "Durduruldu: {error}"
+
+#. Translators: Keep {error} unchanged. It is the original failure detail.
+#: src/ui/plugins.rs:208
+msgid "Can't be used: {error}"
+msgstr "Kullanılamıyor: {error}"
+
+#: src/ui/plugins.rs:218
+msgid "Plugins folder"
+msgstr "Eklentiler klasörü"
+
+#: src/ui/plugins.rs:221
+msgid ""
+"Each plugin is a folder in here. A plugin runs its author's code, so turn on "
+"only those you trust."
+msgstr ""
+"Her eklenti buradaki bir klasördür. Eklentiler yazarının kodunu çalıştırır, "
+"bu yüzden yalnızca güvendiklerinizi açın."

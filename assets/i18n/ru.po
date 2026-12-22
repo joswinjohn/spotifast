@@ -2162,6 +2162,10 @@ msgid "Pre"
 msgstr "Пред"
 
 #: src/ui/settings.rs:2359
+msgid "Plugins"
+msgstr "Плагины"
+
+#: src/ui/settings.rs:2359
 msgid "Storage"
 msgstr "Хранилище"
 
@@ -4366,3 +4370,46 @@ msgstr ""
 "или эта виртуальная машина его не предоставляет. Установите графический "
 "драйвер или включите GPU-ускорение для виртуальной машины. Открыть {url}, "
 "чтобы узнать больше?"
+
+#. Translators: Keep {hosts} unchanged. It is a list of web addresses.
+#: src/ui/plugins.rs:146
+msgid "Connects to {hosts}"
+msgstr "Подключается к {hosts}"
+
+#: src/ui/plugins.rs:151
+msgid "Controls playback"
+msgstr "Управляет воспроизведением"
+
+#: src/ui/plugins.rs:154
+msgid "Reads the lyrics of the playing song"
+msgstr "Читает текст играющей песни"
+
+#: src/ui/plugins.rs:157
+msgid "Sees the sound being played"
+msgstr "Видит воспроизводимый звук"
+
+#: src/ui/plugins.rs:188
+msgid "Its permissions changed. Turn it on again to allow them."
+msgstr "Разрешения изменились. Включите плагин снова, чтобы их предоставить."
+
+#. Translators: Keep {error} unchanged. It is the original failure detail.
+#: src/ui/plugins.rs:196
+msgid "Stopped: {error}"
+msgstr "Остановлен: {error}"
+
+#. Translators: Keep {error} unchanged. It is the original failure detail.
+#: src/ui/plugins.rs:208
+msgid "Can't be used: {error}"
+msgstr "Нельзя использовать: {error}"
+
+#: src/ui/plugins.rs:218
+msgid "Plugins folder"
+msgstr "Папка плагинов"
+
+#: src/ui/plugins.rs:221
+msgid ""
+"Each plugin is a folder in here. A plugin runs its author's code, so turn on "
+"only those you trust."
+msgstr ""
+"Каждый плагин — это папка внутри этой. Плагин выполняет код своего автора, "
+"поэтому включайте только те, которым доверяете."

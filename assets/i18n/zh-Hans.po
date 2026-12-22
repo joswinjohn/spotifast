@@ -2071,6 +2071,10 @@ msgid "Pre"
 msgstr "前置"
 
 #: src/ui/settings.rs:2359
+msgid "Plugins"
+msgstr "插件"
+
+#: src/ui/settings.rs:2359
 msgid "Storage"
 msgstr "存储"
 
@@ -4176,3 +4180,46 @@ msgstr ""
 "Spotifast 需要支持 OpenGL 2.0 或更高版本的显卡驱动程序，而这台电脑或虚拟机没"
 "有提供。请安装显卡驱动程序，或为虚拟机开启 GPU 加速。要打开 {url} 了解更多"
 "吗？"
+
+#. Translators: Keep {hosts} unchanged. It is a list of web addresses.
+#: src/ui/plugins.rs:146
+msgid "Connects to {hosts}"
+msgstr "连接到 {hosts}"
+
+#: src/ui/plugins.rs:151
+msgid "Controls playback"
+msgstr "控制播放"
+
+#: src/ui/plugins.rs:154
+msgid "Reads the lyrics of the playing song"
+msgstr "读取正在播放的歌曲的歌词"
+
+#: src/ui/plugins.rs:157
+msgid "Sees the sound being played"
+msgstr "读取正在播放的声音"
+
+#: src/ui/plugins.rs:188
+msgid "Its permissions changed. Turn it on again to allow them."
+msgstr "它的权限已更改。请重新开启以允许这些权限。"
+
+#. Translators: Keep {error} unchanged. It is the original failure detail.
+#: src/ui/plugins.rs:196
+msgid "Stopped: {error}"
+msgstr "已停止：{error}"
+
+#. Translators: Keep {error} unchanged. It is the original failure detail.
+#: src/ui/plugins.rs:208
+msgid "Can't be used: {error}"
+msgstr "无法使用：{error}"
+
+#: src/ui/plugins.rs:218
+msgid "Plugins folder"
+msgstr "插件文件夹"
+
+#: src/ui/plugins.rs:221
+msgid ""
+"Each plugin is a folder in here. A plugin runs its author's code, so turn on "
+"only those you trust."
+msgstr ""
+"每个插件都是此处的一个文件夹。插件会运行其作者的代码，因此请只开启您信任的插"
+"件。"

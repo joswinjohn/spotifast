@@ -210,6 +210,11 @@ sha2 = "0.10"
 sysinfo = { version = "0.36", default-features = false, features = ["system"] }
 # Spotify names a Cast device by the MD5 of its friendly name (`cast.rs`).
 md-5 = "0.10"
+# Runs plugins (src/plugins). They are modern JavaScript with promises, which
+# the JScript interpreter for skins (src/skin/script) does not speak. QuickJS
+# is a few C files with no dependencies, has no I/O of its own, and takes
+# memory, stack and time limits, so a plugin reaches only what we hand it.
+rquickjs = { version = "0.15", default-features = false, features = ["std"] }
 # Cast v2 runs over TLS with a certificate from Google's device CA, which
 # needs a custom verifier (`cast.rs`), and ring is the provider reqwest uses
 # (`http.rs`). Already in the tree through reqwest.

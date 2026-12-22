@@ -15,6 +15,9 @@ Spotifast follows each platform's conventions. On Linux:
 | Settings | `~/.config/spotifast/settings.json` | Yes, you lose preferences |
 | Winamp and Windows Media Player skins | `~/.config/spotifast/skins/` | Yes, you add them again |
 | MilkDrop presets | `~/.config/spotifast/milkdrop/` | Yes, you fetch them again |
+| [Plugins](/plugins/) | `~/.config/spotifast/plugins/` | Yes, you add them again |
+| Which plugins are on | `~/.config/spotifast/plugins.json` | Yes, they are all off then |
+| Plugins' settings and storage | `~/.local/state/spotifast/plugins/` | Yes, you lose their preferences |
 | Spotify grants (available since 0.8.0) | System credential store | Use Sign out in Settings |
 | Credential revocation markers (available since 0.8.0) | `~/.local/state/spotifast/credential-storage/` | Keep after a failed sign-out deletion |
 | Legacy shared Web API grant | `~/.local/state/spotifast/shared_web_api_token.json` | Removed after migration or sign-out |

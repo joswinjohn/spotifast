@@ -2134,6 +2134,10 @@ msgid "Pre"
 msgstr "Pre"
 
 #: src/ui/settings.rs:2359
+msgid "Plugins"
+msgstr "Tillägg"
+
+#: src/ui/settings.rs:2359
 msgid "Storage"
 msgstr "Lagring"
 
@@ -4310,3 +4314,46 @@ msgstr ""
 "här datorn eller virtuella maskinen har ingen. Installera grafikdrivrutinen "
 "eller slå på GPU-acceleration för den virtuella maskinen. Öppna {url} för "
 "att läsa mer?"
+
+#. Translators: Keep {hosts} unchanged. It is a list of web addresses.
+#: src/ui/plugins.rs:146
+msgid "Connects to {hosts}"
+msgstr "Ansluter till {hosts}"
+
+#: src/ui/plugins.rs:151
+msgid "Controls playback"
+msgstr "Styr uppspelningen"
+
+#: src/ui/plugins.rs:154
+msgid "Reads the lyrics of the playing song"
+msgstr "Läser texten till låten som spelas"
+
+#: src/ui/plugins.rs:157
+msgid "Sees the sound being played"
+msgstr "Ser ljudet som spelas"
+
+#: src/ui/plugins.rs:188
+msgid "Its permissions changed. Turn it on again to allow them."
+msgstr "Behörigheterna har ändrats. Slå på tillägget igen för att tillåta dem."
+
+#. Translators: Keep {error} unchanged. It is the original failure detail.
+#: src/ui/plugins.rs:196
+msgid "Stopped: {error}"
+msgstr "Stoppat: {error}"
+
+#. Translators: Keep {error} unchanged. It is the original failure detail.
+#: src/ui/plugins.rs:208
+msgid "Can't be used: {error}"
+msgstr "Kan inte användas: {error}"
+
+#: src/ui/plugins.rs:218
+msgid "Plugins folder"
+msgstr "Mapp för tillägg"
+
+#: src/ui/plugins.rs:221
+msgid ""
+"Each plugin is a folder in here. A plugin runs its author's code, so turn on "
+"only those you trust."
+msgstr ""
+"Varje tillägg är en mapp här inne. Ett tillägg kör sin upphovspersons kod, "
+"så slå bara på dem du litar på."

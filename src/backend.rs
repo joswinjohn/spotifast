@@ -1253,6 +1253,8 @@ pub struct Backend {
     commands: mpsc::UnboundedSender<Command>,
     events: std::sync::mpsc::Receiver<Event>,
     art: ArtLoader,
+    /// Where plugins' requests run.
+    runtime: tokio::runtime::Handle,
     activity: Arc<NetActivity>,
     thread: Option<std::thread::JoinHandle<()>>,
     offline: bool,
@@ -1320,6 +1322,7 @@ impl Backend {
             })
         };
         let art = ArtLoader::new(http.clone(), runtime.handle().clone(), dirs.art_cache_dir());
+        let handle = runtime.handle().clone();
         let activity = Arc::new(NetActivity::default());
 
         let soloist_output_volume = crate::soloist::OutputVolume::default();
@@ -1358,6 +1361,7 @@ impl Backend {
             commands: command_tx,
             events: event_rx,
             art,
+            runtime: handle,
             activity,
             thread: Some(thread),
             offline: false,
@@ -1774,6 +1778,11 @@ impl Backend {
 
     pub fn art(&self) -> &ArtLoader {
         &self.art
+    }
+
+    /// The runtime that network requests run on.
+    pub fn runtime(&self) -> &tokio::runtime::Handle {
+        &self.runtime
     }
 
     pub fn shutdown(&mut self) {

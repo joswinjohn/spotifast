@@ -2154,6 +2154,10 @@ msgid "Pre"
 msgstr "Pre"
 
 #: src/ui/settings.rs:2359
+msgid "Plugins"
+msgstr "Plug-ins"
+
+#: src/ui/settings.rs:2359
 msgid "Storage"
 msgstr "Opslag"
 
@@ -4347,3 +4351,46 @@ msgstr ""
 "en deze pc of virtuele machine biedt dat niet. Installeer het grafische "
 "stuurprogramma of zet GPU-versnelling aan voor de virtuele machine. {url} "
 "openen voor meer informatie?"
+
+#. Translators: Keep {hosts} unchanged. It is a list of web addresses.
+#: src/ui/plugins.rs:146
+msgid "Connects to {hosts}"
+msgstr "Maakt verbinding met {hosts}"
+
+#: src/ui/plugins.rs:151
+msgid "Controls playback"
+msgstr "Bedient het afspelen"
+
+#: src/ui/plugins.rs:154
+msgid "Reads the lyrics of the playing song"
+msgstr "Leest de songtekst van het nummer dat speelt"
+
+#: src/ui/plugins.rs:157
+msgid "Sees the sound being played"
+msgstr "Ziet het geluid dat wordt afgespeeld"
+
+#: src/ui/plugins.rs:188
+msgid "Its permissions changed. Turn it on again to allow them."
+msgstr "De rechten zijn gewijzigd. Zet hem opnieuw aan om ze toe te staan."
+
+#. Translators: Keep {error} unchanged. It is the original failure detail.
+#: src/ui/plugins.rs:196
+msgid "Stopped: {error}"
+msgstr "Gestopt: {error}"
+
+#. Translators: Keep {error} unchanged. It is the original failure detail.
+#: src/ui/plugins.rs:208
+msgid "Can't be used: {error}"
+msgstr "Kan niet worden gebruikt: {error}"
+
+#: src/ui/plugins.rs:218
+msgid "Plugins folder"
+msgstr "Plug-insmap"
+
+#: src/ui/plugins.rs:221
+msgid ""
+"Each plugin is a folder in here. A plugin runs its author's code, so turn on "
+"only those you trust."
+msgstr ""
+"Elke plug-in is een map hierin. Een plug-in voert de code van de maker uit, "
+"dus zet alleen plug-ins aan die je vertrouwt."

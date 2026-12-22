@@ -55,7 +55,7 @@ impl<'a> RowText<'a> {
         self
     }
 
-    fn matches(&self, needle: &str, section: &str) -> bool {
+    pub(super) fn matches(&self, needle: &str, section: &str) -> bool {
         self.available
             && (needle.is_empty()
                 || section.to_lowercase().contains(needle)
@@ -225,7 +225,7 @@ fn slider_value_style(style: &mut egui::Style, palette: &Palette) {
 /// A settings slider with its value box beside it, where egui's own slider
 /// would put it. The two are drawn apart so each keeps its own rounding;
 /// `slider` and `value` set up each part for `number` over `range`.
-fn setting_slider<N: egui::emath::Numeric>(
+pub(super) fn setting_slider<N: egui::emath::Numeric>(
     ui: &mut egui::Ui,
     palette: &Palette,
     number: &mut N,
@@ -2353,6 +2353,15 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
                     }
                 });
             }
+        });
+    }
+
+    let plugins = gettext(locale, "Plugins");
+    let entries = super::plugins::entries(app);
+    if super::plugins::visible(app, &needle, &plugins, &entries) {
+        any_visible = true;
+        section(ui, &palette, &plugins, |ui| {
+            super::plugins::settings(app, ui, &needle, &plugins, &entries);
         });
     }
 

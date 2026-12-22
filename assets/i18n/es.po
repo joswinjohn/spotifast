@@ -2157,6 +2157,10 @@ msgid "Pre"
 msgstr "Pre"
 
 #: src/ui/settings.rs:2359
+msgid "Plugins"
+msgstr "Complementos"
+
+#: src/ui/settings.rs:2359
 msgid "Storage"
 msgstr "Almacenamiento"
 
@@ -4353,3 +4357,46 @@ msgstr ""
 "Spotifast necesita un controlador gráfico con OpenGL 2.0 o posterior, y este "
 "PC o máquina virtual no lo ofrece. Instala el controlador gráfico o activa "
 "la aceleración por GPU de la máquina virtual. ¿Abrir {url} para saber más?"
+
+#. Translators: Keep {hosts} unchanged. It is a list of web addresses.
+#: src/ui/plugins.rs:146
+msgid "Connects to {hosts}"
+msgstr "Se conecta a {hosts}"
+
+#: src/ui/plugins.rs:151
+msgid "Controls playback"
+msgstr "Controla la reproducción"
+
+#: src/ui/plugins.rs:154
+msgid "Reads the lyrics of the playing song"
+msgstr "Lee la letra de la canción que suena"
+
+#: src/ui/plugins.rs:157
+msgid "Sees the sound being played"
+msgstr "Ve el sonido que se reproduce"
+
+#: src/ui/plugins.rs:188
+msgid "Its permissions changed. Turn it on again to allow them."
+msgstr "Sus permisos han cambiado. Vuelve a activarlo para permitirlos."
+
+#. Translators: Keep {error} unchanged. It is the original failure detail.
+#: src/ui/plugins.rs:196
+msgid "Stopped: {error}"
+msgstr "Detenido: {error}"
+
+#. Translators: Keep {error} unchanged. It is the original failure detail.
+#: src/ui/plugins.rs:208
+msgid "Can't be used: {error}"
+msgstr "No se puede usar: {error}"
+
+#: src/ui/plugins.rs:218
+msgid "Plugins folder"
+msgstr "Carpeta de complementos"
+
+#: src/ui/plugins.rs:221
+msgid ""
+"Each plugin is a folder in here. A plugin runs its author's code, so turn on "
+"only those you trust."
+msgstr ""
+"Cada complemento es una carpeta de aquí. Un complemento ejecuta el código de "
+"su autor, así que activa solo aquellos en los que confíes."

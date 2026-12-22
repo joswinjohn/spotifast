@@ -2136,6 +2136,10 @@ msgid "Pre"
 msgstr "Pre"
 
 #: src/ui/settings.rs:2359
+msgid "Plugins"
+msgstr "プラグイン"
+
+#: src/ui/settings.rs:2359
 msgid "Storage"
 msgstr "ストレージ"
 
@@ -4321,3 +4325,46 @@ msgstr ""
 "この PC または仮想マシンにはありません。グラフィックドライバーをインストール"
 "するか、仮想マシンの GPU アクセラレーションを有効にしてください。詳しくは "
 "{url} を開きますか？"
+
+#. Translators: Keep {hosts} unchanged. It is a list of web addresses.
+#: src/ui/plugins.rs:146
+msgid "Connects to {hosts}"
+msgstr "{hosts} に接続します"
+
+#: src/ui/plugins.rs:151
+msgid "Controls playback"
+msgstr "再生を操作します"
+
+#: src/ui/plugins.rs:154
+msgid "Reads the lyrics of the playing song"
+msgstr "再生中の曲の歌詞を読み取ります"
+
+#: src/ui/plugins.rs:157
+msgid "Sees the sound being played"
+msgstr "再生中の音を読み取ります"
+
+#: src/ui/plugins.rs:188
+msgid "Its permissions changed. Turn it on again to allow them."
+msgstr "権限が変わりました。許可するには、もう一度オンにしてください。"
+
+#. Translators: Keep {error} unchanged. It is the original failure detail.
+#: src/ui/plugins.rs:196
+msgid "Stopped: {error}"
+msgstr "停止しました: {error}"
+
+#. Translators: Keep {error} unchanged. It is the original failure detail.
+#: src/ui/plugins.rs:208
+msgid "Can't be used: {error}"
+msgstr "使用できません: {error}"
+
+#: src/ui/plugins.rs:218
+msgid "Plugins folder"
+msgstr "プラグインフォルダー"
+
+#: src/ui/plugins.rs:221
+msgid ""
+"Each plugin is a folder in here. A plugin runs its author's code, so turn on "
+"only those you trust."
+msgstr ""
+"プラグインはこのフォルダーの中のフォルダーです。プラグインは作者のコードを実"
+"行するため、信頼できるものだけをオンにしてください。"

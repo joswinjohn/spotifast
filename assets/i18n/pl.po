@@ -2161,6 +2161,10 @@ msgid "Pre"
 msgstr "Pre"
 
 #: src/ui/settings.rs:2359
+msgid "Plugins"
+msgstr "Wtyczki"
+
+#: src/ui/settings.rs:2359
 msgid "Storage"
 msgstr "Pamięć"
 
@@ -4368,3 +4372,46 @@ msgstr ""
 "komputer lub ta maszyna wirtualna go nie zapewnia. Zainstaluj sterownik "
 "graficzny albo włącz akcelerację GPU maszyny wirtualnej. Otworzyć {url}, aby "
 "dowiedzieć się więcej?"
+
+#. Translators: Keep {hosts} unchanged. It is a list of web addresses.
+#: src/ui/plugins.rs:146
+msgid "Connects to {hosts}"
+msgstr "Łączy się z {hosts}"
+
+#: src/ui/plugins.rs:151
+msgid "Controls playback"
+msgstr "Steruje odtwarzaniem"
+
+#: src/ui/plugins.rs:154
+msgid "Reads the lyrics of the playing song"
+msgstr "Czyta tekst odtwarzanego utworu"
+
+#: src/ui/plugins.rs:157
+msgid "Sees the sound being played"
+msgstr "Widzi odtwarzany dźwięk"
+
+#: src/ui/plugins.rs:188
+msgid "Its permissions changed. Turn it on again to allow them."
+msgstr "Uprawnienia się zmieniły. Włącz wtyczkę ponownie, aby na nie zezwolić."
+
+#. Translators: Keep {error} unchanged. It is the original failure detail.
+#: src/ui/plugins.rs:196
+msgid "Stopped: {error}"
+msgstr "Zatrzymano: {error}"
+
+#. Translators: Keep {error} unchanged. It is the original failure detail.
+#: src/ui/plugins.rs:208
+msgid "Can't be used: {error}"
+msgstr "Nie można użyć: {error}"
+
+#: src/ui/plugins.rs:218
+msgid "Plugins folder"
+msgstr "Folder wtyczek"
+
+#: src/ui/plugins.rs:221
+msgid ""
+"Each plugin is a folder in here. A plugin runs its author's code, so turn on "
+"only those you trust."
+msgstr ""
+"Każda wtyczka to folder w tym miejscu. Wtyczka uruchamia kod swojego autora, "
+"więc włączaj tylko te, którym ufasz."

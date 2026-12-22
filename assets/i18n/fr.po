@@ -2173,6 +2173,10 @@ msgid "Pre"
 msgstr "Pré"
 
 #: src/ui/settings.rs:2359
+msgid "Plugins"
+msgstr "Extensions"
+
+#: src/ui/settings.rs:2359
 msgid "Storage"
 msgstr "Stockage"
 
@@ -4385,3 +4389,46 @@ msgstr ""
 "ce PC ou cette machine virtuelle n’en fournit pas. Installez le pilote "
 "graphique ou activez l’accélération GPU de la machine virtuelle. Ouvrir "
 "{url} pour en savoir plus ?"
+
+#. Translators: Keep {hosts} unchanged. It is a list of web addresses.
+#: src/ui/plugins.rs:146
+msgid "Connects to {hosts}"
+msgstr "Se connecte à {hosts}"
+
+#: src/ui/plugins.rs:151
+msgid "Controls playback"
+msgstr "Contrôle la lecture"
+
+#: src/ui/plugins.rs:154
+msgid "Reads the lyrics of the playing song"
+msgstr "Lit les paroles du titre en cours"
+
+#: src/ui/plugins.rs:157
+msgid "Sees the sound being played"
+msgstr "Voit le son en cours de lecture"
+
+#: src/ui/plugins.rs:188
+msgid "Its permissions changed. Turn it on again to allow them."
+msgstr "Ses autorisations ont changé. Réactivez-la pour les accepter."
+
+#. Translators: Keep {error} unchanged. It is the original failure detail.
+#: src/ui/plugins.rs:196
+msgid "Stopped: {error}"
+msgstr "Arrêtée : {error}"
+
+#. Translators: Keep {error} unchanged. It is the original failure detail.
+#: src/ui/plugins.rs:208
+msgid "Can't be used: {error}"
+msgstr "Inutilisable : {error}"
+
+#: src/ui/plugins.rs:218
+msgid "Plugins folder"
+msgstr "Dossier des extensions"
+
+#: src/ui/plugins.rs:221
+msgid ""
+"Each plugin is a folder in here. A plugin runs its author's code, so turn on "
+"only those you trust."
+msgstr ""
+"Chaque extension est un dossier placé ici. Une extension exécute le code de "
+"son auteur : n’activez que celles en qui vous avez confiance."

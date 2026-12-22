@@ -2052,6 +2052,10 @@ msgid "Pre"
 msgstr ""
 
 #: src/ui/settings.rs:2359
+msgid "Plugins"
+msgstr ""
+
+#: src/ui/settings.rs:2359
 msgid "Storage"
 msgstr ""
 
@@ -4128,4 +4132,45 @@ msgid ""
 "Spotifast needs a graphics driver with OpenGL 2.0 or newer, and this PC or "
 "virtual machine does not provide one. Install the graphics driver, or turn "
 "on GPU acceleration for the virtual machine. Open {url} to read more?"
+msgstr ""
+
+#. Translators: Keep {hosts} unchanged. It is a list of web addresses.
+#: src/ui/plugins.rs:146
+msgid "Connects to {hosts}"
+msgstr ""
+
+#: src/ui/plugins.rs:151
+msgid "Controls playback"
+msgstr ""
+
+#: src/ui/plugins.rs:154
+msgid "Reads the lyrics of the playing song"
+msgstr ""
+
+#: src/ui/plugins.rs:157
+msgid "Sees the sound being played"
+msgstr ""
+
+#: src/ui/plugins.rs:188
+msgid "Its permissions changed. Turn it on again to allow them."
+msgstr ""
+
+#. Translators: Keep {error} unchanged. It is the original failure detail.
+#: src/ui/plugins.rs:196
+msgid "Stopped: {error}"
+msgstr ""
+
+#. Translators: Keep {error} unchanged. It is the original failure detail.
+#: src/ui/plugins.rs:208
+msgid "Can't be used: {error}"
+msgstr ""
+
+#: src/ui/plugins.rs:218
+msgid "Plugins folder"
+msgstr ""
+
+#: src/ui/plugins.rs:221
+msgid ""
+"Each plugin is a folder in here. A plugin runs its author's code, so turn on "
+"only those you trust."
 msgstr ""

@@ -97,7 +97,10 @@ fn drawn_from(grown: f32) -> (f32, f32) {
 
 /// `galley` drawn `scale` times as large, from the letters it already has
 /// in the font atlas.
-fn scaled(galley: std::sync::Arc<egui::Galley>, scale: f32) -> std::sync::Arc<egui::Galley> {
+pub(crate) fn scaled(
+    galley: std::sync::Arc<egui::Galley>,
+    scale: f32,
+) -> std::sync::Arc<egui::Galley> {
     if scale == 1.0 {
         return galley;
     }
@@ -199,7 +202,9 @@ pub fn side_panel(app: &mut App, ui: &mut egui::Ui) {
             });
         });
         ui.add_space(8.0);
-        contents(app, ui);
+        if !super::plugins::panel(app, ui) {
+            contents(app, ui);
+        }
     });
     let current_width = response.response.rect.width();
     if (app.settings.lyrics_width - current_width).abs() > 1.0
@@ -420,6 +425,9 @@ pub fn fullscreen(app: &mut App, ui: &mut egui::Ui) {
         .frame(Frame::new().fill(theme::Palette::dark().window))
         .show(ui, |ui| {
             let rect = ui.max_rect();
+            if super::plugins::fullscreen(app, ui, rect) {
+                return;
+            }
             background(app, ui, rect);
             // The empty space is the backdrop's switch, as the player bar's
             // is its visualizer's. Everything drawn after this takes its own

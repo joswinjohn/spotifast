@@ -1464,6 +1464,11 @@ pub enum Action {
     /// Windows: draw Spotifast's own title bar instead of the standard one.
     SetCustomTitlebar(bool),
     OpenSkinsFolder,
+    OpenPluginsFolder,
+    /// Look through the plugins folder again.
+    ReloadPlugins,
+    /// Turn the plugin of this id on, with what it asks for, or off.
+    SetPlugin(String, bool),
     /// Pick the folder a playlist's local files play from.
     ChooseLocalFilesFolder,
     /// Stop playing local files.

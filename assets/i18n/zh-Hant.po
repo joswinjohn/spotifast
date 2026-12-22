@@ -2073,6 +2073,10 @@ msgid "Pre"
 msgstr "前級"
 
 #: src/ui/settings.rs:2359
+msgid "Plugins"
+msgstr "外掛程式"
+
+#: src/ui/settings.rs:2359
 msgid "Storage"
 msgstr "儲存空間"
 
@@ -4182,3 +4186,46 @@ msgstr ""
 "Spotifast 需要支援 OpenGL 2.0 或更新版本的顯示卡驅動程式，而這台電腦或虛擬機"
 "器沒有提供。請安裝顯示卡驅動程式，或為虛擬機器開啟 GPU 加速。要開啟 {url} 了"
 "解更多嗎？"
+
+#. Translators: Keep {hosts} unchanged. It is a list of web addresses.
+#: src/ui/plugins.rs:146
+msgid "Connects to {hosts}"
+msgstr "連線到 {hosts}"
+
+#: src/ui/plugins.rs:151
+msgid "Controls playback"
+msgstr "控制播放"
+
+#: src/ui/plugins.rs:154
+msgid "Reads the lyrics of the playing song"
+msgstr "讀取正在播放的歌曲的歌詞"
+
+#: src/ui/plugins.rs:157
+msgid "Sees the sound being played"
+msgstr "讀取正在播放的聲音"
+
+#: src/ui/plugins.rs:188
+msgid "Its permissions changed. Turn it on again to allow them."
+msgstr "它的權限已變更。請重新開啟以允許這些權限。"
+
+#. Translators: Keep {error} unchanged. It is the original failure detail.
+#: src/ui/plugins.rs:196
+msgid "Stopped: {error}"
+msgstr "已停止：{error}"
+
+#. Translators: Keep {error} unchanged. It is the original failure detail.
+#: src/ui/plugins.rs:208
+msgid "Can't be used: {error}"
+msgstr "無法使用：{error}"
+
+#: src/ui/plugins.rs:218
+msgid "Plugins folder"
+msgstr "外掛程式資料夾"
+
+#: src/ui/plugins.rs:221
+msgid ""
+"Each plugin is a folder in here. A plugin runs its author's code, so turn on "
+"only those you trust."
+msgstr ""
+"每個外掛程式都是此處的一個資料夾。外掛程式會執行其作者的程式碼，因此請只開啟"
+"您信任的外掛程式。"

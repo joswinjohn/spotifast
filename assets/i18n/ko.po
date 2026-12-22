@@ -2110,6 +2110,10 @@ msgid "Pre"
 msgstr "프리"
 
 #: src/ui/settings.rs:2359
+msgid "Plugins"
+msgstr "플러그인"
+
+#: src/ui/settings.rs:2359
 msgid "Storage"
 msgstr "저장 공간"
 
@@ -4267,3 +4271,46 @@ msgstr ""
 "데, 이 PC 또는 가상 머신에서는 제공되지 않습니다. 그래픽 드라이버를 설치하거"
 "나 가상 머신의 GPU 가속을 켜세요. 자세한 내용을 보려면 {url}을(를) 여시겠습니"
 "까?"
+
+#. Translators: Keep {hosts} unchanged. It is a list of web addresses.
+#: src/ui/plugins.rs:146
+msgid "Connects to {hosts}"
+msgstr "{hosts}에 연결합니다"
+
+#: src/ui/plugins.rs:151
+msgid "Controls playback"
+msgstr "재생을 제어합니다"
+
+#: src/ui/plugins.rs:154
+msgid "Reads the lyrics of the playing song"
+msgstr "재생 중인 곡의 가사를 읽습니다"
+
+#: src/ui/plugins.rs:157
+msgid "Sees the sound being played"
+msgstr "재생 중인 소리를 봅니다"
+
+#: src/ui/plugins.rs:188
+msgid "Its permissions changed. Turn it on again to allow them."
+msgstr "권한이 변경되었습니다. 허용하려면 다시 켜세요."
+
+#. Translators: Keep {error} unchanged. It is the original failure detail.
+#: src/ui/plugins.rs:196
+msgid "Stopped: {error}"
+msgstr "중지됨: {error}"
+
+#. Translators: Keep {error} unchanged. It is the original failure detail.
+#: src/ui/plugins.rs:208
+msgid "Can't be used: {error}"
+msgstr "사용할 수 없음: {error}"
+
+#: src/ui/plugins.rs:218
+msgid "Plugins folder"
+msgstr "플러그인 폴더"
+
+#: src/ui/plugins.rs:221
+msgid ""
+"Each plugin is a folder in here. A plugin runs its author's code, so turn on "
+"only those you trust."
+msgstr ""
+"각 플러그인은 이 안에 있는 폴더입니다. 플러그인은 만든 사람의 코드를 "
+"실행하므로 신뢰하는 것만 켜세요."

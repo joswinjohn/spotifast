@@ -1738,6 +1738,9 @@ pub fn apply_flags(app: &mut App, page: Option<&str>, show: Option<&str>) {
             "settings-skins" => {
                 app.winamp.demo_settings_filter = Some("Mini player".into());
             }
+            "settings-plugins" => {
+                app.winamp.demo_settings_filter = Some("Plugins".into());
+            }
             "settings-player-skins" => {
                 app.winamp.demo_settings_filter = Some("Windows Media Player".into());
             }

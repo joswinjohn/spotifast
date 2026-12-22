@@ -62,6 +62,9 @@ Spotifast connects only to the services below.
   20-second lookup budget, respecting `Retry-After`; search can recover when
   the exact lookup is temporarily unavailable. A failed lookup can use older
   cached lyrics, but never caches an outage as a missing transcription.
+- **Plugins.** A [plugin](/plugins/) you turn on connects to the web addresses
+  its row in Settings lists, and what it sends there is up to its author.
+  Spotifast ships with no plugins and gives none your Spotify sign-in.
 - **GitHub.** Once a day, Spotifast asks GitHub for the latest release. You
   can turn automatic checks off in Settings. Downloading an update, and the
   first opening of MilkDrop, also fetch files from GitHub. No Spotify data is

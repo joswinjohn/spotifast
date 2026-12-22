@@ -2165,6 +2165,10 @@ msgid "Pre"
 msgstr "Підс."
 
 #: src/ui/settings.rs:2359
+msgid "Plugins"
+msgstr "Плагіни"
+
+#: src/ui/settings.rs:2359
 msgid "Storage"
 msgstr "Сховище"
 
@@ -4377,3 +4381,46 @@ msgstr ""
 "комп’ютер чи ця віртуальна машина його не надає. Установіть графічний "
 "драйвер або увімкніть GPU-прискорення для віртуальної машини. Відкрити "
 "{url}, щоб дізнатися більше?"
+
+#. Translators: Keep {hosts} unchanged. It is a list of web addresses.
+#: src/ui/plugins.rs:146
+msgid "Connects to {hosts}"
+msgstr "З’єднується з {hosts}"
+
+#: src/ui/plugins.rs:151
+msgid "Controls playback"
+msgstr "Керує відтворенням"
+
+#: src/ui/plugins.rs:154
+msgid "Reads the lyrics of the playing song"
+msgstr "Читає текст пісні, що грає"
+
+#: src/ui/plugins.rs:157
+msgid "Sees the sound being played"
+msgstr "Бачить звук, що відтворюється"
+
+#: src/ui/plugins.rs:188
+msgid "Its permissions changed. Turn it on again to allow them."
+msgstr "Дозволи змінилися. Увімкніть плагін знову, щоб їх надати."
+
+#. Translators: Keep {error} unchanged. It is the original failure detail.
+#: src/ui/plugins.rs:196
+msgid "Stopped: {error}"
+msgstr "Зупинено: {error}"
+
+#. Translators: Keep {error} unchanged. It is the original failure detail.
+#: src/ui/plugins.rs:208
+msgid "Can't be used: {error}"
+msgstr "Не можна використати: {error}"
+
+#: src/ui/plugins.rs:218
+msgid "Plugins folder"
+msgstr "Тека плагінів"
+
+#: src/ui/plugins.rs:221
+msgid ""
+"Each plugin is a folder in here. A plugin runs its author's code, so turn on "
+"only those you trust."
+msgstr ""
+"Кожен плагін — це тека всередині цієї. Плагін виконує код свого автора, тому "
+"вмикайте лише ті, яким довіряєте."
