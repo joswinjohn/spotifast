@@ -106,6 +106,12 @@ its songs, and the `LocalFiles` event), `src/model.rs`, `src/session_reads.rs`
 (`local_song`), `src/ui/{mod,sidebar,widgets,settings}.rs`. If upstream adds such
 a page itself, prefer upstream's and drop ours.
 
+The Spotify theme is a third. It is `assets/themes/Spotify.json`, installed by
+`install_spotify_theme` in `src/theme.rs`, and the palette colour `backdrop`,
+which turns on the card layout. Search for `has_cards` and `palette.card(` to
+find every place that reads it: `src/ui/{mod,topbar,sidebar,player_bar,queue,lyrics,friends,collection}.rs`.
+Without a `backdrop` the app must look exactly as upstream's does.
+
 ## 4. Check
 
 Use the pinned toolchain: running `cargo` in this repository picks it. Run one

@@ -93,10 +93,18 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
             ),
         );
     }
+    let cards = app.palette.has_cards() && app.lyrics_fullscreen.is_none();
+    if cards {
+        ui.painter()
+            .rect_filled(ui.max_rect(), 0.0, app.palette.backdrop);
+    }
     player_bar::show(app, ui);
     if app.lyrics_fullscreen.is_some() {
         lyrics::fullscreen(app, ui);
     } else {
+        if cards {
+            topbar::across(app, ui);
+        }
         if app.settings.sidebar_visible {
             sidebar::show(app, ui);
         }
@@ -117,7 +125,12 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
     update::show(app, ctx);
     widgets::drag_ghost(ctx, &app.palette, app.locale);
     toasts(app, ctx, theme::PLAYER_BAR_HEIGHT + 16.0);
-    caption_buttons(ui, &app.palette, app.locale);
+    let header = if cards {
+        theme::CARD_TOP_BAR_HEIGHT
+    } else {
+        theme::CUSTOM_TOP_BAR_HEIGHT
+    };
+    caption_buttons_in(ui, &app.palette, app.locale, header);
     fastframe_titlebar::resize(ui);
 }
 
@@ -319,9 +332,17 @@ fn central(app: &mut App, ui: &mut egui::Ui) {
     let palette = app.palette;
     let tint = page_tint(app);
     egui::CentralPanel::default()
-        .frame(Frame::new().fill(palette.window))
+        .frame(palette.card(
+            Frame::new().fill(palette.window),
+            !app.settings.sidebar_visible,
+        ))
         .show(ui, |ui| {
             let rect = ui.max_rect();
+            let cards = palette.has_cards();
+            if cards {
+                // The page scrolls under the card's edge, not over the bar.
+                ui.shrink_clip_rect(rect);
+            }
             let page = app.page().clone();
             let overview = matches!(
                 page,
@@ -347,7 +368,9 @@ fn central(app: &mut App, ui: &mut egui::Ui) {
             // colour, which shows as a pale band over a cover's tint; the
             // page casts a shadow under the header instead.
             ui.spacing_mut().scroll.fade.strength = 0.0;
-            topbar::show(app, ui);
+            if !cards {
+                topbar::show(app, ui);
+            }
             // One banner at a time: a song that will not play matters more
             // than a slow app, which waits its turn.
             if app.dialog.is_none() && page != Page::Settings {
@@ -374,7 +397,7 @@ fn central(app: &mut App, ui: &mut egui::Ui) {
                         .inner_margin(Margin {
                             left: widgets::PAGE_PADDING as i8,
                             right: widgets::PAGE_PADDING as i8,
-                            top: 4,
+                            top: if cards { 20 } else { 4 },
                             bottom: 48,
                         })
                         .show(ui, |ui| {
@@ -406,12 +429,17 @@ fn central(app: &mut App, ui: &mut egui::Ui) {
             app.page_scroll = Some((page_key, scroll.state.clamped_offset().y));
             ui.ctx()
                 .data_mut(|data| data.insert_temp(scrolled_id, scroll.state.clamped_offset().y));
-            header_shadow(
-                ui,
-                scroll.inner_rect,
-                scroll.state.clamped_offset().y,
-                palette.dark,
-            );
+            if cards {
+                collection::sticky_header(app, ui, rect, tint);
+                round_corners(ui, rect, f32::from(theme::RADIUS), palette.backdrop);
+            } else {
+                header_shadow(
+                    ui,
+                    scroll.inner_rect,
+                    scroll.state.clamped_offset().y,
+                    palette.dark,
+                );
+            }
         });
 }
 
@@ -594,6 +622,38 @@ fn header_rect(panel: Rect, scrolled: f32) -> Rect {
     )
 }
 
+/// Paints what lies outside `rect`'s rounded corners in `color`, over
+/// whatever a page drew there: egui clips only to rectangles.
+fn round_corners(ui: &egui::Ui, rect: Rect, radius: f32, color: Color32) {
+    const STEPS: u32 = 8;
+    // One pixel of fade, as egui smooths its own edges.
+    let fade = 1.0 / ui.ctx().pixels_per_point();
+    let mut mesh = egui::Mesh::default();
+    for (corner, inward) in [
+        (rect.left_top(), vec2(1.0, 1.0)),
+        (rect.right_top(), vec2(-1.0, 1.0)),
+        (rect.right_bottom(), vec2(-1.0, -1.0)),
+        (rect.left_bottom(), vec2(1.0, -1.0)),
+    ] {
+        let center = corner + inward * radius;
+        let first = mesh.vertices.len() as u32;
+        mesh.colored_vertex(corner, color);
+        for step in 0..=STEPS {
+            let angle = std::f32::consts::FRAC_PI_2 * step as f32 / STEPS as f32;
+            let out = -inward * vec2(angle.cos(), angle.sin());
+            mesh.colored_vertex(center + out * (radius + fade / 2.0), color);
+            mesh.colored_vertex(center + out * (radius - fade / 2.0), Color32::TRANSPARENT);
+        }
+        for step in 0..STEPS {
+            let outer = first + 1 + 2 * step;
+            mesh.add_triangle(first, outer, outer + 2);
+            mesh.add_triangle(outer, outer + 1, outer + 2);
+            mesh.add_triangle(outer + 1, outer + 2, outer + 3);
+        }
+    }
+    ui.painter().add(egui::Shape::mesh(mesh));
+}
+
 /// The shadow the header casts on a page scrolled under it, deepening over
 /// the first few points of scrolling. Dark in both themes, lighter over a
 /// light page.
@@ -691,6 +751,16 @@ pub(super) fn window_controls_reservation(
 /// colours: Windows' glyphs in the secondary text colour, GNOME's round
 /// buttons in the text colour on the hover surface.
 fn caption_buttons(ui: &mut egui::Ui, palette: &theme::Palette, locale: crate::i18n::Locale) {
+    caption_buttons_in(ui, palette, locale, theme::CUSTOM_TOP_BAR_HEIGHT);
+}
+
+/// [`caption_buttons`] in a header `header_height` tall.
+fn caption_buttons_in(
+    ui: &mut egui::Ui,
+    palette: &theme::Palette,
+    locale: crate::i18n::Locale,
+    header_height: f32,
+) {
     use crate::i18n::gettext;
     let style = fastframe_titlebar::Style {
         icon: if cfg!(target_os = "linux") {
@@ -699,7 +769,7 @@ fn caption_buttons(ui: &mut egui::Ui, palette: &theme::Palette, locale: crate::i
             palette.secondary
         },
         button: palette.surface_hover,
-        header_height: theme::CUSTOM_TOP_BAR_HEIGHT,
+        header_height,
     };
     // Literal calls, so xgettext extracts each label.
     let minimize = gettext(locale, "Minimize");

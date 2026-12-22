@@ -3555,7 +3555,25 @@ pub fn search_field(
     hint: &str,
     width: f32,
 ) -> egui::Response {
-    let height = 34.0;
+    search_field_sized(ui, palette, locale, id, text, hint, vec2(width, 34.0))
+}
+
+/// A [`search_field`] of any height; its icon and text grow with it.
+pub fn search_field_sized(
+    ui: &mut Ui,
+    palette: &Palette,
+    locale: Locale,
+    id: egui::Id,
+    text: &mut String,
+    hint: &str,
+    size: Vec2,
+) -> egui::Response {
+    let (width, height) = (size.x, size.y);
+    let (icon_size, font_size) = if height > 40.0 {
+        (22.0, 15.5)
+    } else {
+        (16.0, 14.0)
+    };
     let (rect, _) = ui.allocate_exact_size(vec2(width, height), Sense::hover());
     let has_focus = ui.memory(|memory| memory.has_focus(id));
     let fill = if has_focus {
@@ -3572,13 +3590,15 @@ pub fn search_field(
             egui::StrokeKind::Inside,
         );
     }
-    let icon_rect =
-        Rect::from_center_size(pos2(rect.left() + 18.0, rect.center().y), Vec2::splat(16.0));
+    let icon_rect = Rect::from_center_size(
+        pos2(rect.left() + height / 2.0 + 1.0, rect.center().y),
+        Vec2::splat(icon_size),
+    );
     Icon::Search
-        .image(palette.secondary, 16.0)
+        .image(palette.secondary, icon_size)
         .paint_at(ui, icon_rect);
     let field_rect = Rect::from_min_max(
-        pos2(rect.left() + 34.0, rect.top() + 1.0),
+        pos2(rect.left() + height, rect.top() + 1.0),
         pos2(rect.right() - 30.0, rect.bottom() - 1.0),
     );
     let mut child = ui.new_child(
@@ -3594,7 +3614,7 @@ pub fn search_field(
             .painter()
             .layout_job(egui::text::LayoutJob::simple_singleline(
                 buffer.as_str().to_owned(),
-                theme::regular(14.0),
+                theme::regular(font_size),
                 text_color,
             ));
         crate::bidi::reorder(&mut galley);
@@ -3606,7 +3626,7 @@ pub fn search_field(
         egui::TextEdit::singleline(text)
             .id(id)
             .hint_text(egui::RichText::new(hint).color(palette.dim))
-            .font(theme::regular(14.0))
+            .font(theme::regular(font_size))
             .text_color(palette.text)
             .frame(egui::Frame::NONE)
             .desired_width(field_rect.width())

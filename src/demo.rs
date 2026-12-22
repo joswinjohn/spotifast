@@ -2608,6 +2608,69 @@ mod tests {
         }
     }
 
+    /// A theme with a backdrop has one top bar above every panel, and keeps
+    /// the page's play button on screen once its header has scrolled away.
+    #[test]
+    fn a_theme_with_cards_keeps_the_play_button_over_a_scrolled_page() {
+        for page in [Page::Playlist("pl1".into()), Page::Album("alb0".into())] {
+            let (ctx, mut app) = accessible_app(&format!("cards-{}", page.encode()));
+            // Chosen in the settings: the palette is read from them.
+            let mut palette = crate::theme::Palette::dark();
+            palette.backdrop = egui::Color32::BLACK;
+            app.settings.custom_theme = Some("cards.json".into());
+            app.settings.custom_theme_cache = Some(fastframe_theme::CustomTheme {
+                filename: "cards.json".into(),
+                palette,
+            });
+            app.show_queue_panel = true;
+            app.open(page.clone());
+            let discs = |app: &mut App, width: f32| {
+                let mut output = ctx.run_ui(
+                    egui::RawInput {
+                        screen_rect: Some(egui::Rect::from_min_size(
+                            egui::Pos2::ZERO,
+                            egui::vec2(width, 600.0),
+                        )),
+                        ..Default::default()
+                    },
+                    |ui| app.frame_ui(ui),
+                );
+                output.textures_delta.clear();
+                let accent = app.palette.accent;
+                output
+                    .shapes
+                    .iter()
+                    .filter_map(|shape| match &shape.shape {
+                        egui::Shape::Circle(disc) if disc.fill == accent && disc.radius > 20.0 => {
+                            Some((disc.center, disc.radius))
+                        }
+                        _ => None,
+                    })
+                    .collect::<Vec<_>>()
+            };
+            for width in [1280.0, 900.0] {
+                for _ in 0..4 {
+                    discs(&mut app, width);
+                }
+                let shown = discs(&mut app, width);
+                assert!(
+                    !shown.is_empty() && shown.iter().all(|(_, radius)| *radius == 28.0),
+                    "{page:?} at {width}, unscrolled: {shown:?}"
+                );
+                app.restore_scroll = Some((page.encode(), 400.0));
+                discs(&mut app, width);
+                let shown = discs(&mut app, width);
+                assert!(
+                    shown.iter().any(|(center, radius)| *radius == 24.0
+                        && (center.y - (crate::theme::CARD_TOP_BAR_HEIGHT + 32.0)).abs() < 2.0),
+                    "{page:?} at {width}: {shown:?}"
+                );
+                app.restore_scroll = Some((page.encode(), 0.0));
+                discs(&mut app, width);
+            }
+        }
+    }
+
     /// #990: the same keys scroll Liked Songs and an album page, the two
     /// other lists the issue names.
     #[test]

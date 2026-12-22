@@ -590,6 +590,11 @@ written, change them, or delete the ones you do not want. Spotifast never
 rewrites them, and a deleted one stays deleted; `.installed-palettes` in
 the folder records which it has already put there.
 
+**Spotify** is there too: the colours and layout of Spotify's own desktop app,
+with rounded panels on black and Home and search in one bar across the window.
+On Windows, turn on **Custom title bar** as well to have the window buttons in
+that bar. Fonts stay Spotifast's own.
+
 To make your own, add JSON files to the `themes` folder.
 Run `spotifast reload-themes` if the app is already open, then select it
 under **Settings → Appearance → Theme**, where it is listed by its filename
@@ -646,13 +651,17 @@ For example, `themes/gruvbox.json`:
 `base` is `dark` (the default) or `light`. Omitted colors inherit that palette.
 Supported colors are `window`, `panel`, `surface`, `surface_hover`,
 `surface_active`, `outline`, `text`, `secondary`, `dim`, `accent`,
-`accent_hover`, `on_accent`, `danger`, `warning`, `overlay`, `shadow`, and
-`tint`. Values must be `#RRGGBB` or `#RRGGBBAA`.
+`accent_hover`, `on_accent`, `danger`, `warning`, `overlay`, `shadow`, `tint`,
+and `backdrop`. Values must be `#RRGGBB` or `#RRGGBBAA`.
 
 `tint` is the colour the top of a page fades from when album art does not
 colour it: with **Colour from album art** off, or on a page without a cover.
 Its alpha is the strength, so `#00000018` is a faint dark wash and `#ffffff20`
 a faint light one. Leave it out for a plain page.
+
+`backdrop` changes the layout: the library, the page and the side panels become
+rounded cards with this colour between them, behind the player bar and behind
+one top bar as wide as the window. Leave it out for panels edge to edge.
 
 Files are read in the background at launch and when `spotifast reload-themes`
 is called. The command updates the selected palette without interrupting
@@ -678,7 +687,8 @@ reset unrelated settings.
 A custom palette's `base` controls both its inherited colors and the light or
 dark styling of standard controls. Album-art tinting remains an independent
 setting; turn it off for fixed colors throughout. Palettes apply to the main
-window; Winamp skins remain separate. This first format controls colors only.
+window; Winamp skins remain separate. Apart from `backdrop`, the format controls colors
+only.
 
 ### Follow an Omarchy theme
 

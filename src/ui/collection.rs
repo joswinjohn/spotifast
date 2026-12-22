@@ -322,6 +322,135 @@ pub struct Actions<'a> {
     pub plays_shown_rows: bool,
 }
 
+/// A page's play button, as its action row and the bar that stays once the
+/// row has scrolled away both draw it.
+#[derive(Clone, Default)]
+struct HeaderPlay {
+    title: String,
+    uri: String,
+    view: Option<Arc<[String]>>,
+    /// Play the songs on screen even with Shuffle on.
+    shown_rows: bool,
+    /// Where the action row's button ends.
+    bottom: f32,
+}
+
+fn header_play_id() -> egui::Id {
+    egui::Id::unique("header-play")
+}
+
+fn header_play_button(app: &mut App, ui: &mut egui::Ui, play: &HeaderPlay, diameter: f32) {
+    let palette = app.palette;
+    let locale = app.locale;
+    let uri = &play.uri;
+    let context_here = app.playing_context_uri().as_deref() == Some(uri.as_str());
+    let now_playing_here = context_here && app.believed_playing();
+    let play_view = play.view.is_some() && (!app.playing_context_shuffle() || play.shown_rows);
+    let can_start = play.view.as_ref().is_none_or(|uris| !uris.is_empty());
+    let icon = if now_playing_here {
+        Icon::PauseFilled
+    } else {
+        Icon::PlayFilled
+    };
+    if app.play_pending(uri) {
+        theme::circle_spinner(
+            ui,
+            diameter,
+            palette.accent,
+            palette.on_accent,
+            &gettext(locale, "Starting…"),
+        );
+    } else if ui
+        .add_enabled_ui(context_here || can_start, |ui| {
+            theme::circle_button(
+                ui,
+                icon,
+                diameter,
+                palette.accent,
+                palette.accent_hover,
+                palette.on_accent,
+                &if now_playing_here {
+                    gettext(locale, "Pause")
+                } else {
+                    gettext(locale, "Play")
+                },
+            )
+        })
+        .inner
+        .on_disabled_hover_text(gettext(locale, "No playable songs in this view").as_ref())
+        .clicked()
+    {
+        // The context this page belongs to resumes where it was,
+        // paused or playing; only another context starts over.
+        if context_here {
+            app.actions.push(Action::TogglePlay);
+        } else if let Some(uris) = play.view.clone()
+            && play_view
+        {
+            app.actions.push(Action::PlayFromRow {
+                context: RowContext::View {
+                    uris: Arc::clone(&uris),
+                    context_uri: uri.clone(),
+                    // Header playback needs no edit rights; row
+                    // menus carry theirs via the table conversion.
+                    editable_playlist: None,
+                },
+                uri: String::new(),
+                index: 0,
+            });
+        } else {
+            app.actions.push(Action::PlayContext {
+                uri: uri.clone(),
+                offset_uri: None,
+                offset_index: None,
+            });
+        }
+    }
+}
+
+/// Over a page whose play button has scrolled out of `card`, a bar in the
+/// page's colour with that button and the page's name, as Spotify keeps
+/// there. Drawn after the page, which says each frame what to play.
+pub(super) fn sticky_header(
+    app: &mut App,
+    ui: &mut egui::Ui,
+    card: egui::Rect,
+    tint: Option<egui::Color32>,
+) {
+    let Some(play) = ui.data_mut(|data| data.remove_temp::<HeaderPlay>(header_play_id())) else {
+        return;
+    };
+    if play.bottom > card.top() {
+        return;
+    }
+    let palette = app.palette;
+    let bar = egui::Rect::from_min_size(card.min, vec2(card.width(), 64.0));
+    let fill = tint.map_or(palette.surface, |tint| {
+        super::blend(palette.window, tint, 0.3)
+    });
+    ui.painter().rect_filled(bar, 0.0, fill);
+    // The rows under the bar take no clicks through it.
+    ui.interact(bar, egui::Id::unique("sticky-header"), Sense::click());
+    let inner = bar.shrink2(vec2(widgets::PAGE_PADDING, 8.0));
+    let mut row = ui.new_child(
+        egui::UiBuilder::new()
+            .id_salt("sticky-header-row")
+            .max_rect(inner)
+            .layout(egui::Layout::left_to_right(egui::Align::Center)),
+    );
+    row.spacing_mut().item_spacing.x = 12.0;
+    header_play_button(app, &mut row, &play, 48.0);
+    row.add(
+        egui::Label::new(
+            egui::RichText::new(&play.title)
+                .font(theme::bold(24.0))
+                .color(palette.text),
+        )
+        .truncate()
+        .selectable(false),
+    );
+}
+
 /// The big play button and its neighbours; returns the filter text if a
 /// filter field was shown.
 pub fn actions_row(
@@ -335,75 +464,20 @@ pub fn actions_row(
     ui.horizontal(|ui| {
         ui.spacing_mut().item_spacing.x = 18.0;
         if let Some(uri) = &actions.play_uri {
-            let context_here = app.playing_context_uri().as_deref() == Some(uri.as_str());
-            let now_playing_here = context_here && app.believed_playing();
-            let is_filtered = filter.as_ref().is_some_and(|f| !f.trim().is_empty());
-            // A radio is mixed afresh each time Spotify is asked, so it
-            // always plays the songs on screen.
-            let play_view = actions.view.is_some()
-                && (!app.playing_context_shuffle()
-                    || is_filtered
+            let play = HeaderPlay {
+                title: actions.name.to_owned(),
+                uri: uri.clone(),
+                view: actions.view.clone(),
+                // A radio is mixed afresh each time Spotify is asked, so it
+                // always plays the songs on screen.
+                shown_rows: filter.as_ref().is_some_and(|f| !f.trim().is_empty())
                     || actions.save_radio.is_some()
-                    || actions.plays_shown_rows);
-            let can_start = actions.view.as_ref().is_none_or(|uris| !uris.is_empty());
-            let icon = if now_playing_here {
-                Icon::PauseFilled
-            } else {
-                Icon::PlayFilled
+                    || actions.plays_shown_rows,
+                bottom: ui.max_rect().top() + 56.0,
             };
-            if app.play_pending(uri) {
-                theme::circle_spinner(
-                    ui,
-                    56.0,
-                    palette.accent,
-                    palette.on_accent,
-                    &gettext(locale, "Starting…"),
-                );
-            } else if ui
-                .add_enabled_ui(context_here || can_start, |ui| {
-                    theme::circle_button(
-                        ui,
-                        icon,
-                        56.0,
-                        palette.accent,
-                        palette.accent_hover,
-                        palette.on_accent,
-                        &if now_playing_here {
-                            gettext(locale, "Pause")
-                        } else {
-                            gettext(locale, "Play")
-                        },
-                    )
-                })
-                .inner
-                .on_disabled_hover_text(gettext(locale, "No playable songs in this view").as_ref())
-                .clicked()
-            {
-                // The context this page belongs to resumes where it was,
-                // paused or playing; only another context starts over.
-                if context_here {
-                    app.actions.push(Action::TogglePlay);
-                } else if let Some(uris) = actions.view.clone()
-                    && play_view
-                {
-                    app.actions.push(Action::PlayFromRow {
-                        context: RowContext::View {
-                            uris: Arc::clone(&uris),
-                            context_uri: uri.clone(),
-                            // Header playback needs no edit rights; row
-                            // menus carry theirs via the table conversion.
-                            editable_playlist: None,
-                        },
-                        uri: String::new(),
-                        index: 0,
-                    });
-                } else {
-                    app.actions.push(Action::PlayContext {
-                        uri: uri.clone(),
-                        offset_uri: None,
-                        offset_index: None,
-                    });
-                }
+            header_play_button(app, ui, &play, 56.0);
+            if palette.has_cards() && ui.is_enabled() {
+                ui.data_mut(|data| data.insert_temp(header_play_id(), play));
             }
             let shuffle = app.playing_context_shuffle();
             if theme::icon_button(
@@ -829,6 +903,22 @@ fn column_title(locale: Locale, key: &str) -> Option<Cow<'static, str>> {
     }
 }
 
+/// [`column_title`] in capitals, as translated, or as a sentence, the way
+/// Spotify writes headings and a theme with its cards does too.
+fn column_heading(locale: Locale, key: &str, capitals: bool) -> Option<Cow<'static, str>> {
+    let title = column_title(locale, key)?;
+    // Rust's lower case has no Turkish dotless i.
+    if capitals || locale == Locale::Turkish {
+        return Some(title);
+    }
+    let lower = title.to_lowercase();
+    let mut letters = lower.chars();
+    let first = letters.next()?;
+    Some(Cow::Owned(
+        first.to_uppercase().chain(letters).collect::<String>(),
+    ))
+}
+
 /// The table widths the album, date added, added by and play count columns
 /// need, as the other song lists drop them (`widgets::columns`): each shows
 /// only in a table wider than this.
@@ -883,8 +973,10 @@ fn song_columns(
     width: f32,
     table: &Table<'_>,
     show_cover: bool,
+    capitals: bool,
 ) -> Vec<fastframe_ui::Column<'static>> {
     use fastframe_ui::Column;
+    let title = |key| column_heading(locale, key, capitals);
     // The number keeps the 8 points the rows always started in.
     let mut columns = vec![
         Column::new(column::NUMBER, "#")
@@ -904,9 +996,7 @@ fn song_columns(
     columns.push(
         Column::new(
             column::TITLE,
-            column_title(locale, column::TITLE)
-                .unwrap_or_default()
-                .into_owned(),
+            title(column::TITLE).unwrap_or_default().into_owned(),
         )
         .width(120.0)
         .min_width(80.0)
@@ -918,9 +1008,7 @@ fn song_columns(
         columns.push(
             Column::new(
                 column::ALBUM,
-                column_title(locale, column::ALBUM)
-                    .unwrap_or_default()
-                    .into_owned(),
+                title(column::ALBUM).unwrap_or_default().into_owned(),
             )
             .width((width * 0.28).clamp(140.0, 360.0))
             .min_width(80.0)
@@ -933,9 +1021,7 @@ fn song_columns(
         columns.push(
             Column::new(
                 column::ADDED_BY,
-                column_title(locale, column::ADDED_BY)
-                    .unwrap_or_default()
-                    .into_owned(),
+                title(column::ADDED_BY).unwrap_or_default().into_owned(),
             )
             .width(130.0)
             .min_width(60.0)
@@ -948,9 +1034,7 @@ fn song_columns(
         columns.push(
             Column::new(
                 column::ADDED,
-                column_title(locale, column::ADDED)
-                    .unwrap_or_default()
-                    .into_owned(),
+                title(column::ADDED).unwrap_or_default().into_owned(),
             )
             .width(120.0)
             .min_width(60.0)
@@ -963,9 +1047,7 @@ fn song_columns(
         columns.push(
             Column::new(
                 column::PLAYS,
-                column_title(locale, column::PLAYS)
-                    .unwrap_or_default()
-                    .into_owned(),
+                title(column::PLAYS).unwrap_or_default().into_owned(),
             )
             .width(120.0)
             .min_width(60.0)
@@ -1434,7 +1516,7 @@ impl fastframe_ui::TableDelegate for SongRows<'_, '_> {
         let rect = ui
             .max_rect()
             .with_max_y(ui.max_rect().top() + HEADER_HEIGHT);
-        if let Some(title) = column_title(self.app.locale, key) {
+        if let Some(title) = column_heading(self.app.locale, key, !self.app.palette.has_cards()) {
             let lit = sort.is_some_and(|sort| sort_key(sort.column) == key);
             let color = if lit {
                 palette.accent
@@ -1743,7 +1825,7 @@ fn table_contents(app: &mut App, ui: &mut egui::Ui, table: Table<'_>) {
     let focused_row_id = rows_id.with("focused-row");
     if rows > 0 {
         let width = ui.available_width();
-        let columns = song_columns(locale, width, &table, show_cover);
+        let columns = song_columns(locale, width, &table, show_cover, !app.palette.has_cards());
         let row_view = SongRowsView {
             table: &table,
             finite,

@@ -140,9 +140,12 @@ pub fn side_panel(app: &mut App, ui: &mut egui::Ui) {
         .size_range(fit.range.clone())
         .show_separator_line(false)
         .frame(
-            Frame::new()
-                .fill(palette.panel)
-                .inner_margin(Margin::symmetric(12, 12)),
+            palette.card(
+                Frame::new()
+                    .fill(palette.panel)
+                    .inner_margin(Margin::symmetric(12, 12)),
+                false,
+            ),
         );
     let response = panel.show(ui, |ui| {
         let window_controls = super::window_controls_reservation(
@@ -151,7 +154,10 @@ pub fn side_panel(app: &mut App, ui: &mut egui::Ui) {
             app.show_lyrics_panel,
             ui.available_width(),
         );
-        ui.add_space(window_controls.lyrics_top);
+        // With cards, the window buttons sit in the bar above them all.
+        if !palette.has_cards() {
+            ui.add_space(window_controls.lyrics_top);
+        }
         ui.horizontal(|ui| {
             ui.add_space(4.0);
             theme::text(

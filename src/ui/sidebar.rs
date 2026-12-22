@@ -580,12 +580,15 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
         .default_size(app.settings.sidebar_width)
         .size_range(fit.range.clone())
         .show_separator_line(false)
-        .frame(Frame::new().fill(palette.panel).inner_margin(Margin {
-            left: 12,
-            right: 8,
-            top,
-            bottom: if expanded_art { 0 } else { 8 },
-        }));
+        .frame(palette.card(
+            Frame::new().fill(palette.panel).inner_margin(Margin {
+                left: 12,
+                right: 8,
+                top,
+                bottom: if expanded_art { 0 } else { 8 },
+            }),
+            true,
+        ));
     let response = panel.show(ui, |ui| {
         let art_rect = expanded_art.then(|| expanded_art_rect(ui));
         if let Some(rect) = art_rect.filter(|_| !floating_art) {
@@ -1050,11 +1053,9 @@ fn nav_row(
     response
 }
 
-/// Draw Library navigation, shelf controls, search, and the visible rows.
-/// Playlist ownership and text filters are applied before ordering and pin placement.
-fn contents(app: &mut App, ui: &mut egui::Ui, grid_art: Option<Rect>) {
+/// Home and Search above the library.
+fn navigation(app: &mut App, ui: &mut egui::Ui, page: &Page) {
     let palette = app.palette;
-    let page = app.page().clone();
     let locale = app.locale;
     ui.add_space(4.0);
     if nav_row(
@@ -1062,7 +1063,7 @@ fn contents(app: &mut App, ui: &mut egui::Ui, grid_art: Option<Rect>) {
         &palette,
         Icon::House,
         &gettext(locale, "Home"),
-        page == Page::Home,
+        *page == Page::Home,
     )
     .clicked()
     {
@@ -1073,7 +1074,7 @@ fn contents(app: &mut App, ui: &mut egui::Ui, grid_art: Option<Rect>) {
         &palette,
         Icon::Search,
         &gettext(locale, "Search"),
-        page == Page::Search,
+        *page == Page::Search,
     )
     .clicked()
     {
@@ -1086,6 +1087,18 @@ fn contents(app: &mut App, ui: &mut egui::Ui, grid_art: Option<Rect>) {
         egui::Stroke::new(1.0, palette.outline),
     );
     ui.add_space(10.0);
+}
+
+/// Draw Library navigation, shelf controls, search, and the visible rows.
+/// Playlist ownership and text filters are applied before ordering and pin placement.
+fn contents(app: &mut App, ui: &mut egui::Ui, grid_art: Option<Rect>) {
+    let palette = app.palette;
+    let page = app.page().clone();
+    let locale = app.locale;
+    // With cards, Home and Search are in the bar across the window.
+    if !palette.has_cards() {
+        navigation(app, ui, &page);
+    }
 
     let filter_id = egui::Id::unique("sidebar-filter");
     let mut filter = ui

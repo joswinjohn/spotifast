@@ -5984,8 +5984,12 @@ impl App {
             });
     }
 
-    /// Adds the desktop's palettes (Omarchy on Linux) for a normal launch.
+    /// Adds the Spotify theme and the desktop's palettes (Omarchy on Linux)
+    /// for a normal launch.
     pub fn enable_desktop_themes(&mut self) {
+        if let Err(error) = theme::install_spotify_theme(&self.dirs.config.join("themes")) {
+            log::warn!("unable to install the Spotify theme: {error}");
+        }
         theme::enable_desktop_themes(&mut self.custom_themes);
     }
 

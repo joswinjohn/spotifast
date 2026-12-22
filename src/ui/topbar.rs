@@ -18,6 +18,8 @@ const ICON_BUTTON_ICON: f32 = 19.0;
 /// `theme::icon_button` pads its icon by 12 px.
 const ICON_BUTTON_SIZE: f32 = ICON_BUTTON_ICON + 12.0;
 const SPINNER_SIZE: f32 = 15.0;
+/// Home and the search field in the bar above cards.
+const CARD_CONTROL: f32 = 48.0;
 /// A badge is as tall as its text plus this, and as wide as its text plus
 /// the padding its own label needs.
 const BADGE_PADDING_Y: f32 = 12.0;
@@ -176,7 +178,9 @@ fn nav_button(
         } else {
             egui::Color32::from_black_alpha(20)
         };
-        ui.painter().circle_filled(rect.center(), 16.0, fill);
+        if !palette.has_cards() {
+            ui.painter().circle_filled(rect.center(), 16.0, fill);
+        }
         let color = if !enabled {
             palette.dim
         } else if response.hovered() || response.has_focus() {
@@ -194,14 +198,56 @@ fn nav_button(
     }
 }
 
+/// The bar across the whole window that a theme with cards has above them.
+pub fn across(app: &mut App, ui: &mut egui::Ui) {
+    egui::Panel::top("window-topbar")
+        .resizable(false)
+        .show_separator_line(false)
+        .frame(egui::Frame::new().fill(app.palette.backdrop))
+        .show(ui, |ui| {
+            ui.spacing_mut().item_spacing.y = 0.0;
+            show(app, ui);
+        });
+}
+
+/// Home as a disc beside the search field, as Spotify has it.
+fn home_disc(app: &mut App, ui: &mut egui::Ui) {
+    let palette = app.palette;
+    let label = gettext(app.locale, "Home");
+    let here = *app.page() == Page::Home;
+    let (rect, response) = ui.allocate_exact_size(Vec2::splat(CARD_CONTROL), Sense::click());
+    response.widget_info(|| {
+        egui::WidgetInfo::selected(egui::Role::Button, ui.is_enabled(), here, &label)
+    });
+    let lit = response.hovered() || response.has_focus();
+    let fill = if lit {
+        palette.surface_hover
+    } else {
+        palette.surface
+    };
+    let color = if lit || here {
+        palette.text
+    } else {
+        palette.secondary
+    };
+    ui.painter()
+        .circle_filled(rect.center(), CARD_CONTROL / 2.0, fill);
+    theme::paint_icon(ui, Icon::House, rect, 24.0, color);
+    theme::focus_ring(ui, &response);
+    if response.on_hover_text(label).clicked() {
+        app.actions.push(Action::Open(Page::Home));
+    }
+}
+
 pub fn show(app: &mut App, ui: &mut egui::Ui) {
     let palette = app.palette;
+    let cards = palette.has_cards();
     let locale = app.locale;
     let width = ui.available_width();
     let mut window_controls = super::window_controls_reservation(
         ui.ctx(),
-        app.show_queue_panel || app.show_friends_panel,
-        app.show_lyrics_panel,
+        !cards && (app.show_queue_panel || app.show_friends_panel),
+        !cards && app.show_lyrics_panel,
         width,
     );
     if !app.settings.sidebar_visible {
@@ -212,7 +258,12 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
     // Where the titlebar used to be: the bar grows upwards into that space and
     // its empty parts drag the window.
     let inset = theme::titlebar_inset(ui.ctx());
-    let content_height = theme::top_bar_height() + inset;
+    let content_height = inset
+        + if cards {
+            theme::CARD_TOP_BAR_HEIGHT
+        } else {
+            theme::top_bar_height()
+        };
     if fastframe_titlebar::enabled() {
         fastframe_titlebar::drag(
             ui,
@@ -224,7 +275,7 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
     }
     // Balance the visible Windows header, including the gap below the
     // control row.
-    let top_padding = if cfg!(windows) && fastframe_titlebar::enabled() {
+    let top_padding = if !cards && cfg!(windows) && fastframe_titlebar::enabled() {
         4.0
     } else {
         0.0
@@ -253,7 +304,8 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
                 }
                 ui.add_space(2.0);
             }
-            if !app.settings.sidebar_visible
+            if !cards
+                && !app.settings.sidebar_visible
                 && nav_button(ui, &palette, Icon::House, true, &gettext(locale, "Home")).clicked()
             {
                 app.actions.push(Action::Open(Page::Home));
@@ -348,10 +400,32 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
             // What sits before the field: the page padding, the navigation
             // buttons, and any window buttons. The panels beside the page
             // keep room for it (`least_width`).
-            let lead = width - ui.available_width() + window_controls.topbar_width;
+            let lead = if cards {
+                // The page under this bar holds none of it.
+                LEAD_GUESS
+            } else {
+                width - ui.available_width() + window_controls.topbar_width
+            };
             ui.ctx().data_mut(|data| data.insert_temp(lead_id(), lead));
-            let fit = topbar_fit(search_room, controls, badges(true), badges(false));
+            let home = if cards {
+                CARD_CONTROL + ITEM_SPACING
+            } else {
+                0.0
+            };
+            let fit = topbar_fit(search_room - home, controls, badges(true), badges(false));
             let search_width = fit.search;
+            if cards {
+                // Home and the field are in the middle of the window, unless
+                // what is at either end needs the room.
+                let group = home + search_width;
+                let start = ui.cursor().left();
+                let end = start + search_room - controls - badges(fit.labels);
+                let left = (ui.max_rect().center().x - group / 2.0)
+                    .min(end - group)
+                    .max(start);
+                ui.add_space(left - start);
+                home_disc(app, ui);
+            }
             let id = egui::Id::unique("global-search");
             let before = app.search.query.clone();
             if app.search.focus_requested {
@@ -376,14 +450,14 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
             let selected = egui::TextEdit::load_state(ui.ctx(), id)
                 .and_then(|state| state.cursor.char_range())
                 .is_some_and(|range| !range.is_empty());
-            let response = super::widgets::search_field(
+            let response = super::widgets::search_field_sized(
                 ui,
                 &palette,
                 app.locale,
                 id,
                 &mut app.search.query,
                 &gettext(locale, "What do you want to play?"),
-                search_width,
+                vec2(search_width, if cards { CARD_CONTROL } else { 34.0 }),
             );
             // Clear empties the field and hands it focus in the same frame.
             // Neither should leave the page: only typing a query does.

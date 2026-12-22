@@ -36,6 +36,11 @@ pub struct Palette {
     /// it; its alpha is the strength. Transparent leaves the plain window.
     #[serde(default)]
     pub tint: Color32,
+    /// What shows between the panels when a theme draws them as rounded
+    /// cards under a top bar as wide as the window, as Spotify does.
+    /// Transparent leaves the panels edge to edge.
+    #[serde(default)]
+    pub backdrop: Color32,
 }
 
 impl Palette {
@@ -59,6 +64,7 @@ impl Palette {
             overlay: Color32::from_rgb(0x22, 0x27, 0x2e),
             shadow: Color32::from_black_alpha(140),
             tint: Color32::TRANSPARENT,
+            backdrop: Color32::TRANSPARENT,
         }
     }
 
@@ -82,6 +88,7 @@ impl Palette {
             overlay: Color32::from_rgb(0xff, 0xff, 0xff),
             shadow: Color32::from_black_alpha(50),
             tint: Color32::TRANSPARENT,
+            backdrop: Color32::TRANSPARENT,
         }
     }
 
@@ -104,6 +111,25 @@ impl Palette {
             text.a(),
         )
         .into()
+    }
+
+    /// Whether the panels are cards on a backdrop.
+    pub fn has_cards(&self) -> bool {
+        self.backdrop.a() > 0
+    }
+
+    /// `frame` as a card with a gap on its right, and on its left when it is
+    /// the first in the window. Unchanged without a backdrop.
+    pub fn card(&self, frame: egui::Frame, first: bool) -> egui::Frame {
+        if !self.has_cards() {
+            return frame;
+        }
+        frame.corner_radius(RADIUS).outer_margin(egui::Margin {
+            left: if first { CARD_GAP } else { 0 },
+            right: CARD_GAP,
+            top: 0,
+            bottom: 0,
+        })
     }
 
     /// A colour derived from album art, softened so it can sit behind text.
@@ -154,6 +180,7 @@ impl fastframe_theme::Palette for Palette {
             "overlay" => self.overlay = color,
             "shadow" => self.shadow = color,
             "tint" => self.tint = color,
+            "backdrop" => self.backdrop = color,
             _ => return false,
         }
         true
@@ -252,6 +279,41 @@ fn status_detail(status: Option<fastframe_theme::Status>, locale: Locale) -> Cow
             "Custom themes could not be loaded. Run spotifast reload-themes to try again.",
         ),
     }
+}
+
+/// The gap between cards, and the height of the top bar above them.
+pub const CARD_GAP: i8 = 8;
+pub const CARD_TOP_BAR_HEIGHT: f32 = 64.0;
+/// Spotify's own colours and layout, as a palette file.
+const SPOTIFY_THEME: (&str, &str) = (
+    "Spotify.json",
+    include_str!("../assets/themes/Spotify.json"),
+);
+
+/// Puts the Spotify theme in the themes folder once, recorded beside the
+/// shared palettes: from then on it is the user's to change or delete.
+pub fn install_spotify_theme(directory: &std::path::Path) -> std::io::Result<()> {
+    let (name, contents) = SPOTIFY_THEME;
+    let record = directory.join(fastframe_theme::presets::INSTALLED);
+    let mut installed = match std::fs::read_to_string(&record) {
+        Ok(installed) => installed,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => String::new(),
+        Err(error) => return Err(error),
+    };
+    if installed.lines().any(|line| line == name) {
+        return Ok(());
+    }
+    std::fs::create_dir_all(directory)?;
+    let path = directory.join(name);
+    if std::fs::symlink_metadata(&path).is_err() {
+        std::fs::write(path, contents)?;
+    }
+    if !installed.is_empty() && !installed.ends_with('\n') {
+        installed.push('\n');
+    }
+    installed.push_str(name);
+    installed.push('\n');
+    std::fs::write(record, installed)
 }
 
 pub const RADIUS: u8 = 8;
@@ -1351,9 +1413,32 @@ pub(crate) mod tests {
     /// Spotifast's own `tint`, and only those: a typo is an invalid file,
     /// not an ignored colour.
     #[test]
+    fn the_spotify_theme_is_installed_once_and_draws_cards() {
+        let folder =
+            std::env::temp_dir().join(format!("spotifast-spotify-theme-{}", std::process::id()));
+        let themes = folder.join("themes");
+        install_spotify_theme(&themes).unwrap();
+        let file = themes.join("Spotify.json");
+        let text = std::fs::read_to_string(&file).unwrap();
+        let palette: Palette = fastframe_theme::parse_palette(&text).unwrap();
+        assert!(palette.has_cards());
+        assert_eq!(palette.panel, Color32::from_rgb(0x12, 0x12, 0x12));
+        assert!(!Palette::dark().has_cards() && !Palette::light().has_cards());
+        // Deleted, it stays deleted, and the shared palettes keep the record.
+        std::fs::remove_file(&file).unwrap();
+        fastframe_theme::presets::install(&themes).unwrap();
+        install_spotify_theme(&themes).unwrap();
+        assert!(!file.exists());
+        std::fs::remove_dir_all(folder).unwrap();
+    }
+
+    #[test]
     fn palette_files_set_every_base_colour() {
         use fastframe_theme::Palette as _;
-        for name in fastframe_theme::BASE_COLORS.iter().chain(&["tint"]) {
+        for name in fastframe_theme::BASE_COLORS
+            .iter()
+            .chain(&["tint", "backdrop"])
+        {
             let mut palette = Palette::dark();
             assert!(palette.set(name, Color32::from_rgb(1, 2, 3)), "{name}");
             assert_ne!(palette, Palette::dark(), "{name}");
