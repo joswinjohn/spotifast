@@ -231,8 +231,13 @@ files.
   all is left out, and so are M4A, WAV and Ogg files.
 - After adding files, choose **Refresh** in the page's **…** menu. New songs
   restart the player.
-- Local files play only on this computer, with the built-in player, and still
-  need Spotify Premium. [Soloist](/soloist/) and other devices cannot play them.
+- Local files play only on this computer and still need Spotify Premium. Other
+  devices cannot play them.
+- [Soloist](/soloist/) cannot play them either, so with Soloist on, the built-in
+  player steps in for each file, in a playlist too, and Soloist carries on with
+  the next song. The built-in player needs **Spotify access** in the Soloist
+  settings; playing a file asks for it the first time. There is a short gap when
+  the players change, and Next up does not list what follows a file.
 - They cannot be added to playlists or Liked Songs from Spotifast. Local files a
   playlist already lists play from the same folder.
 

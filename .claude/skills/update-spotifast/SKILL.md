@@ -112,6 +112,12 @@ which turns on the card layout. Search for `has_cards` and `palette.card(` to
 find every place that reads it: `src/ui/{mod,topbar,sidebar,player_bar,queue,lyrics,friends,collection}.rs`.
 Without a `backdrop` the app must look exactly as upstream's does.
 
+With Soloist on, files play on the built-in player and songs on Soloist. The
+order is `src/mix.rs`; the rest is in `src/app.rs`: search for `Turn::` and
+`mix`. It hangs on `target`, `start_play`, `handle_local`, `tick`,
+`set_shuffle`, `set_repeat`, Next and Previous. The settings row for local files
+stays visible with Soloist, which upstream hides.
+
 ## 4. Check
 
 Use the pinned toolchain: running `cargo` in this repository picks it. Run one
