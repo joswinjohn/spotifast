@@ -166,6 +166,12 @@ impl Plugins {
         }
     }
 
+    /// Whether the folder has been read, which ends with a repaint.
+    #[cfg(test)]
+    pub(crate) fn read(&self) -> bool {
+        self.known
+    }
+
     pub fn found(&self) -> &[Found] {
         &self.found
     }

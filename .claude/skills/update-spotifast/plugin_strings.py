@@ -23,6 +23,8 @@ T={
 "uk":["Плагіни","З’єднується з {hosts}","Керує відтворенням","Читає текст пісні, що грає","Бачить звук, що відтворюється","Дозволи змінилися. Увімкніть плагін знову, щоб їх надати.","Зупинено: {error}","Не можна використати: {error}","Тека плагінів","Кожен плагін — це тека всередині цієї. Плагін виконує код свого автора, тому вмикайте лише ті, яким довіряєте."],
 "zh-Hans":["插件","连接到 {hosts}","控制播放","读取正在播放的歌曲的歌词","读取正在播放的声音","它的权限已更改。请重新开启以允许这些权限。","已停止：{error}","无法使用：{error}","插件文件夹","每个插件都是此处的一个文件夹。插件会运行其作者的代码，因此请只开启您信任的插件。"],
 "zh-Hant":["外掛程式","連線到 {hosts}","控制播放","讀取正在播放的歌曲的歌詞","讀取正在播放的聲音","它的權限已變更。請重新開啟以允許這些權限。","已停止：{error}","無法使用：{error}","外掛程式資料夾","每個外掛程式都是此處的一個資料夾。外掛程式會執行其作者的程式碼，因此請只開啟您信任的外掛程式。"],
+"id":["Plugin","Terhubung ke {hosts}","Mengontrol pemutaran","Membaca lirik lagu yang sedang diputar","Melihat suara yang sedang diputar","Izinnya berubah. Aktifkan lagi untuk mengizinkannya.","Berhenti: {error}","Tidak dapat digunakan: {error}","Folder plugin","Setiap plugin adalah satu folder di sini. Plugin menjalankan kode pembuatnya, jadi aktifkan hanya yang Anda percayai."],
+"vi":["Plugin","Kết nối với {hosts}","Điều khiển phát nhạc","Đọc lời của bài hát đang phát","Xem âm thanh đang phát","Các quyền đã thay đổi. Bật lại để cho phép.","Đã dừng: {error}","Không dùng được: {error}","Thư mục plugin","Mỗi plugin là một thư mục ở đây. Plugin chạy mã của tác giả, vì vậy chỉ bật những plugin bạn tin tưởng."],
 }
 # The local files page (src/local_files.rs): its strings, and where they are.
 LOCAL=["Play the music files in a folder on this computer, and the local files your playlists list.", "MP3, MP4, M4P and FLAC files with tags show up here.", "Local files only play on this computer, with the built-in player", "Local files can't be added to playlists from Spotifast"]
@@ -43,6 +45,8 @@ LOCAL_T={
 "uk":["Відтворює музичні файли з папки на цьому комп’ютері та локальні файли з ваших плейлистів.", "Тут з’являться файли MP3, MP4, M4P і FLAC з тегами.", "Локальні файли відтворюються лише на цьому комп’ютері, у вбудованому плеєрі", "Локальні файли не можна додати до плейлистів зі Spotifast"],
 "zh-Hans":["播放此电脑上某个文件夹中的音乐文件，以及歌单中的本地文件。", "带有标签的 MP3、MP4、M4P 和 FLAC 文件会显示在这里。", "本地文件只能在此电脑上使用内置播放器播放", "无法从 Spotifast 将本地文件添加到歌单"],
 "zh-Hant":["播放這部電腦上某個資料夾中的音樂檔案，以及播放清單中的本機檔案。", "帶有標籤的 MP3、MP4、M4P 和 FLAC 檔案會顯示在這裡。", "本機檔案只能在這部電腦上使用內建播放器播放", "無法從 Spotifast 將本機檔案加入播放清單"],
+"id":["Putar file musik dalam folder di komputer ini, dan file lokal yang tercantum di playlist Anda.","File MP3, MP4, M4P, dan FLAC yang memiliki tag muncul di sini.","File lokal hanya diputar di komputer ini, dengan pemutar bawaan","File lokal tidak dapat ditambahkan ke playlist dari Spotifast"],
+"vi":["Phát các tệp nhạc trong một thư mục trên máy tính này và các tệp cục bộ có trong danh sách phát của bạn.","Các tệp MP3, MP4, M4P và FLAC có thẻ sẽ hiện ở đây.","Tệp cục bộ chỉ phát trên máy tính này, bằng trình phát tích hợp","Không thể thêm tệp cục bộ vào danh sách phát từ Spotifast"],
 }
 assert len(S) == 10 and all(len(t) == 10 for t in T.values()) and T.keys() == LOCAL_T.keys()
 S += LOCAL

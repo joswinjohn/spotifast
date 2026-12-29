@@ -5,10 +5,10 @@
 //! The app plays it as the songs themselves and keeps the URI as the name of
 //! where they play from.
 
-use std::collections::HashMap;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 use crate::api::models::PlayableItem;
+use crate::app::LocalFiles;
 
 /// What Spotify's desktop app calls its Local Files list.
 pub const CONTEXT_URI: &str = "spotify:internal:local-files";
@@ -32,7 +32,7 @@ pub fn song(uri: &str, file: &Path) -> Option<PlayableItem> {
 
 /// The songs in `files` by artist and album. An album's songs follow their
 /// file names, which usually begin with the track number: the URI has none.
-pub fn songs(files: &HashMap<String, PathBuf>) -> Vec<PlayableItem> {
+pub fn songs(files: &LocalFiles) -> Vec<PlayableItem> {
     let mut songs: Vec<_> = files
         .iter()
         .filter_map(|(uri, file)| {
@@ -52,6 +52,8 @@ pub fn songs(files: &HashMap<String, PathBuf>) -> Vec<PlayableItem> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::collections::HashMap;
+    use std::path::PathBuf;
 
     #[test]
     fn songs_follow_artist_album_and_file_and_always_have_a_name() {
@@ -64,7 +66,7 @@ mod tests {
         ]
         .map(|(uri, file)| (uri.to_owned(), file.into()))
         .into();
-        let names: Vec<_> = songs(&files)
+        let names: Vec<_> = songs(&files.into())
             .iter()
             .map(|item| item.name().to_owned())
             .collect();

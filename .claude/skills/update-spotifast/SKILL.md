@@ -96,6 +96,14 @@ A merge without conflicts can still be wrong. Most likely to break:
 - A new language in `assets/i18n/`: `plugin_strings.py` names it. Add its
   translations to `T` there, and run it again.
 
+- The files found in the local files folder are upstream's `LocalFiles` in
+  `src/app.rs`. Ours in it: `iter()`, and `too_short`, which leaves out files
+  under a second.
+- Upstream's bookkeeping for plays (`mark_queue_start`, `drop_held_requests`,
+  `note_playback_choice`, `remember_remote_play`): `play_file` and `play_song`
+  must do the same as `start_play`. The sleep timer at the end of a song is
+  minded in `follow_mix` and `after_file`.
+
 Read `AGENTS.md` and `CONTRIBUTING.md` again if they changed.
 
 The Local files page is a second change of ours. Its own code is
@@ -137,6 +145,12 @@ Only warnings in `plugins` files are ours.
 
 Then look at it running, with separate data. A normal run shares the settings
 and data of the user's installed Spotifast, so always pass `--demo-data`:
+
+On a Mac, `lyrics-fullscreen` only shows the panel, as a window in the background
+gets no full screen: use `--demo-show lyrics-fullscreen-view`. MilkDrop builds
+there, so leave out `--no-default-features`. Install with
+`packaging/macos/bundle.sh target/release/spotifast <app> <version>`, and keep
+automatic updates off in Settings: they put upstream's app over ours.
 
 1. In a scratch folder, make `demo/config/plugins/` and link the `404Lyrics` checkout in it
    (`New-Item -ItemType Junction`).

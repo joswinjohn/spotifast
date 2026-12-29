@@ -221,6 +221,7 @@ fn playing_and_lyrics_reach_a_plugin_once_they_are_known() {
         lines: vec![Line {
             at_ms: Some(70),
             text: "la".into(),
+            words: Vec::new(),
         }],
         synced: true,
         instrumental: false,
